@@ -6,7 +6,8 @@
 
 - 上游项目：`coreyhaines31/marketingskills`
 - 中文 fork：`oldwinter/marketingskills`
-- 当前同步上游 commit：`7c187944fa63d149879459ba53ef4fd3c0364c50`
+- 当前同步上游 commit：`8a3bde8083bd121971f61cba4bdbe5fd8c0eee7d`
+- 本次同步摘要：合并 cloro、AdMakeAI、AgentaOS 三个工具集成指南与 cloro CLI，更新伙伴计划与注册表；未改动 skills，中文 skill 导读与描述保持不变。
 - 上游许可：MIT
 - 主要安装面：skills CLI、Claude Code plugin marketplace、直接 clone
 - 目标用户：使用中文与 AI Agent 完成营销工作的技术营销人员、创始人与增长团队
@@ -30,7 +31,7 @@
 - 中文触发与执行能力属于新能力；新增 Skill 依据上游版本提升 minor（如 `conversion-tracking` `1.0.6` → `1.1.0`）。
 - 上游版本领先时直接采用上游版本（上游已为其正文变更递增）；中文版本领先时，在吸收上游正文后递增 patch。
 - `.claude-plugin/plugin.json` 与 `.claude-plugin/marketplace.json` 的仓库版本保持一致。
-- 首次中文化发布版本为 `2.10.1`，当前同步发行版本为 `2.15.0`，本批同步基线为上游 `7c187944fa63d149879459ba53ef4fd3c0364c50`（上游 release `2.14.9`）。
+- 首次中文化发布版本为 `2.10.1`，当前同步发行版本为 `2.15.0`，本批同步基线为上游 `8a3bde8083bd121971f61cba4bdbe5fd8c0eee7d`（上游 release `2.14.9` 之后的 4 个 commit）。
 
 ## 安装与交付
 

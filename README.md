@@ -1,4 +1,4 @@
-> **中文 fork 提示：** 本仓库是 [`coreyhaines31/marketingskills`](https://github.com/coreyhaines31/marketingskills) 的非官方中文 fork，当前同步上游 commit 为 `7c187944fa63d149879459ba53ef4fd3c0364c50`。
+> **中文 fork 提示：** 本仓库是 [`coreyhaines31/marketingskills`](https://github.com/coreyhaines31/marketingskills) 的非官方中文 fork，当前同步上游 commit 为 `8a3bde8083bd121971f61cba4bdbe5fd8c0eee7d`。
 
 # Marketing Skills 中文版
 
