@@ -1,8 +1,8 @@
 ---
 name: lead-magnets
-description: "当用户要构思、创建或优化清单、模板、报告、课程、测验等 lead magnet 时使用；英文触发词包括 lead magnet、gated content、downloadable、content upgrade。表单和页面转化参见 cro，邮件培育参见 emails。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要规划或改进 lead magnet，或要决定用什么换取邮箱、索取多少信息（gating、表单字段）时使用：checklist、模板、ebook、gated guide、content upgrade。互动工具参见 free-tools，后续培育序列参见 emails，收集邮箱的弹窗参见 popups。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.0
+  version: 2.1.4
 ---
 
 # 获客磁铁（中文执行导读）
@@ -87,6 +87,8 @@ Gather this context (ask if not provided):
 | Free trial/community access | Product experience | Varies | Varies |
 
 **For detailed creation guidance per format**: See [references/format-guide.md](references/format-guide.md)
+
+**Agent skills as a lead magnet**: a course, webinar series, podcast, or newsletter archive you own can ship as an installable agent skill. See [references/content-to-skill.md](references/content-to-skill.md) for rights checks, the extraction pilot, source-backed lessons, and release.
 
 ---
 
@@ -305,9 +307,8 @@ When creating a lead magnet strategy, provide:
 - **free-tools**: For interactive tools as lead magnets (calculators, graders, quizzes)
 - **copywriting**: For writing the lead magnet content itself
 - **emails**: For nurture sequences after lead capture
-- **cro**: For optimizing lead magnet landing pages
+- **cro**: For optimizing lead magnet landing pages and capture forms
 - **popups**: For popup-based lead capture
-- **cro**: For optimizing capture forms
 - **content-strategy**: For content planning and topic selection
 - **analytics**: For measuring lead magnet performance
 - **ads**: For paid promotion of lead magnets

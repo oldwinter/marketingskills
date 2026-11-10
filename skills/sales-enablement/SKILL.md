@@ -1,8 +1,8 @@
 ---
 name: sales-enablement
-description: "当用户要创建销售 deck、one-pager、异议处理、ROI 分析、demo 脚本、battle card、win-loss analysis、talk track 或 playbook 时使用；英文触发词包括 sales collateral、pitch deck、proposal template、why are we losing deals。公开竞品页参见 competitors，冷邮件参见 cold-email。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要制作销售物料，或要决定给 champion 或销售代表什么、如何回应异议、如何论证价值时使用：deck、one-pager、异议处理、demo 脚本、talk track、battle card、proposal、win-loss 分析。公开比较页参见 competitors，买家研究参见 customer-research，官网文案参见 copywriting，冷邮件参见 cold-email，offer 参见 offers。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.3.2
+  version: 2.4.3
 ---
 
 # 销售赋能（中文执行导读）
@@ -276,6 +276,8 @@ Win-loss analysis turns CRM outcomes, call transcripts, and buyer interviews int
 - **Leave time for questions.** A demo where the prospect doesn't talk is a demo that doesn't close.
 
 **For full script templates**: See [references/demo-scripts.md](references/demo-scripts.md)
+
+**For cold call openers, voicemails, and first-minute pushback**: See [references/cold-call-scripts.md](references/cold-call-scripts.md)
 
 ---
 

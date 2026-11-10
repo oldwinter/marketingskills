@@ -1,8 +1,8 @@
 ---
 name: offers
-description: "当用户要设计、评估或强化服务、课程、咨询、高客单 B2B 等完整 offer 时使用；英文触发词包括 offer design、value equation、bonuses、guarantee、risk reversal。定价参见 pricing，文案表达参见 copywriting。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要设计或强化 offer 本身，或要弄清为何卖不动、如何诚实地制造紧迫感时使用：value stacking、bonus、guarantee、scarcity、分期付款、upsell。最适合服务、课程、教练与高客单 B2B；自助式 SaaS 先读 pricing。价格与套餐参见 pricing，页面参见 copywriting，发布参见 launch，销售物料参见 sales-enablement。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 1.1.1
+  version: 1.1.2
 ---
 
 # Offer 设计（中文执行导读）
@@ -115,7 +115,7 @@ When the user says "my offer isn't converting" or "I want to improve my offer":
 4. **Audit the anatomy** — which of the six components is missing or weak?
 5. **Pick one lever to fix this iteration** — don't rebuild everything. The biggest lever is usually the one currently scoring lowest.
 6. **Draft the changed component** — new bonus, new guarantee, new scarcity, new name, new payment plan
-7. **Project the lift, honestly** — most single-component changes deliver 10–40% conversion lift. Anyone promising 5x is selling something. Two consecutive iterations on different levers can stack to 2–3x.
+7. **Project the lift, honestly** — plan on 10–40% relative lift from one component change. Multiply the lifts, don't add them: +20% then +30% = `1.20 × 1.30 = 1.56` (2% → 3.12%, +1.12 percentage points). Two iterations rarely reach 2–3x; anyone promising 5x is selling something. Confirm the combined offer with a test (see ab-testing).
 
 ---
 

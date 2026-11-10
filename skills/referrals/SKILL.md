@@ -1,8 +1,8 @@
 ---
 name: referrals
-description: "当用户要创建、优化或分析客户推荐、affiliate、ambassador 或口碑增长计划时使用；英文触发词包括 refer a friend、viral loop、affiliate payout。发布期传播参见 launch，影响者合作参见 influencer-marketing。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要做推荐或联盟计划、口碑增长，或要决定奖励什么、付多少、先做哪个循环时使用：refer-a-friend、佣金与结算、partner program、'made with' 徽章、评价征集。发布期传播参见 launch，创作者合作参见 influencer-marketing。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.2
+  version: 2.2.4
 ---
 
 # 推荐与联盟计划（中文执行导读）
@@ -71,6 +71,8 @@ If the product is on the natural end, consider **product-embedded viral mechanis
 - Higher trust, lower volume
 
 ### Affiliate Programs
+
+For partner recruitment/activation, cohort economics, executable terms, reconciliation, and measured incremental growth, load [the operating playbook](references/affiliate-operations.md). This expands the existing affiliate branch instead of creating an overlapping skill.
 
 **Best for:**
 - Reaching audiences you don't have access to
@@ -245,6 +247,10 @@ They get [their reward] too.
 **For affiliate power-law mechanics (buyout clauses ~12× monthly commission, the 20/80 super-promoter rule, launch-affiliate tactics)**: See [references/viral-mechanisms.md](references/viral-mechanisms.md)
 
 ---
+
+## Review Programs
+
+Reviews are the other half of customer advocacy. For review-request programs, responding to reviews, reputation triage, and reusing testimonials with permission (G2, Capterra, Trustpilot, Google, app stores), see [references/review-programs.md](references/review-programs.md). Platform rules differ, so check [references/review-platform-rules.md](references/review-platform-rules.md) before proposing incentives or automation.
 
 ## Task-Specific Questions
 

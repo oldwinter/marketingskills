@@ -1,8 +1,8 @@
 ---
 name: customer-research
-description: "当用户要规划客户研究、分析访谈/评价/工单等现有资料，或从线上聚集地提炼客户语言时使用；英文触发词包括 customer research、VOC、interview analysis、PMF survey、Sales Safari。相关范围参见下方正文。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要开展或综合客户研究，或要判断客户引述、评价与反馈的真实含义、可以安全得出什么结论、下一步该问什么时使用：访谈、问卷、VOC、persona、JTBD，以及从 Reddit 和评价中挖掘客户语言。用研究写文案参见 copywriting，把结论落到页面参见 cro。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.2
+  version: 2.1.3
 ---
 
 # 客户研究（中文执行导读）
@@ -209,7 +209,7 @@ Early-stage products (or new categories) lack first-party review data. Don't inv
 Personas built this way are provisional: tag each with its proxy source, and replace proxy evidence with first-party evidence as real reviews arrive.
 
 
-Personas should be built from research, not invented. Don't create a persona until you have at least 5-10 data points (interviews, reviews, or community posts) from a consistent segment.
+Personas should be built from research, not invented. Don't create a persona until you have at least 5 independent data points (10 is better) (interviews, reviews, or community posts) from a consistent segment.
 
 ### Persona Structure
 

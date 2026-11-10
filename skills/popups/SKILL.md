@@ -1,8 +1,8 @@
 ---
 name: popups
-description: "当用户要创建或优化 popup、modal、overlay、slide-in、sticky bar 或 banner 时使用；英文触发词包括 exit intent、lead capture popup、announcement banner。页面与普通表单参见 cro。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要创建或改进 popup、modal、slide-in、sticky bar、banner，或要判断它是否有用、是否扰人、何时展示时使用：exit intent、邮箱收集、滚动与时间触发、公告。弹窗之外的表单与页面参见 cro。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.0
+  version: 2.1.1
 ---
 
 # 弹窗转化优化（中文执行导读）
@@ -452,7 +452,6 @@ Ideas to A/B test with expected outcomes
 ## Related Skills
 
 - **lead-magnets**: For planning lead magnets to promote via popups
-- **cro**: For optimizing the form inside the popup
-- **cro**: For the page context around popups
+- **cro**: For optimizing the form inside the popup and the page around it
 - **emails**: For what happens after popup conversion
 - **ab-testing**: For testing popup variations

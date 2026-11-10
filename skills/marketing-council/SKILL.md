@@ -1,8 +1,8 @@
 ---
 name: marketing-council
-description: "当用户要用多位真实营销专家的独立视角评审策略、挑战方案或形成共识时使用；英文触发词包括 marketing council、expert panel、what would experts say。具体战术仍应参见对应营销 Skill。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户想要多位专家对某个营销决策的独立看法，或想知道某位著名营销人会怎么说时使用：模拟顾问团（Seth Godin、David Ogilvy、April Dunford、Byron Sharp 等），各自基于有据可查的框架，指出分歧并给出建议；执行阶段交给对应 Skill。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 ---
 
 # 营销顾问委员会（中文执行导读）

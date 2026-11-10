@@ -30,3 +30,8 @@ skills-lock.json
 .idea/
 .vscode/
 .partners-pending/
+
+__pycache__/
+
+# Trigger eval run output
+evals/triggers/results/

@@ -1,8 +1,8 @@
 ---
 name: events
-description: "当用户要规划、执行、赞助、演讲或从活动获取 pipeline 时使用，包括 webinars、conference、trade show、meetup、dinner、workshop、virtual summit 和 user conference；英文触发词包括 event marketing、field marketing、webinar funnel、event ROI、badge scans、CFP、conference talk、event follow-up。覆盖 hosting、sponsoring/exhibiting、speaking、attending 四类角色。产品发布参见 launch，联合 webinar 参见 co-marketing，持续社区项目参见 community-marketing，媒体参见 public-relations，邮件序列参见 emails。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要规划、执行、赞助或演讲活动，或要判断活动或展位是否值回成本时使用：webinar、conference、booth、meetup、到场率，以及活动后跟进转 pipeline。发布参见 launch，联合 webinar 参见 co-marketing，社区项目参见 community-marketing，播客与媒体参见 public-relations，活动邮件参见 emails。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 ---
 
 # 活动营销（中文执行导读）

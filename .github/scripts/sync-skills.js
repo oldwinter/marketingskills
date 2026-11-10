@@ -26,6 +26,8 @@ function parseFrontmatter(content) {
   const lines = match[1].split(/\r?\n/);
 
   for (const line of lines) {
+    // Nested metadata keys are not skill name/description fields.
+    if (/^\s/.test(line)) continue;
     const colonIndex = line.indexOf(":");
     if (colonIndex === -1) continue;
 
@@ -115,14 +117,17 @@ function updateReadme(skills) {
   const content = fs.readFileSync(README_FILE, "utf8");
 
   // Match content between skill list markers
-  const tableRegex = /(<!-- SKILLS:START -->\n)[\s\S]*?(\n<!-- SKILLS:END -->)/;
+  const tableRegex = /(<!-- SKILLS:START -->\r?\n)[\s\S]*?(\r?\n<!-- SKILLS:END -->)/;
   const newTable = generateSkillsTable(skills);
 
   if (!tableRegex.test(content)) {
     throw new Error("Could not find skill markers in README.md");
   }
 
-  const newContent = content.replace(tableRegex, `$1${newTable}$2`);
+  const newContent = content.replace(tableRegex, (_match, start, end) => {
+    const newline = start.endsWith("\r\n") ? "\r\n" : "\n";
+    return start + newTable.replaceAll("\n", newline) + end;
+  });
 
   if (newContent === content) {
     return false;

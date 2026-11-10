@@ -1,8 +1,8 @@
 ---
 name: aso
-description: "当用户提供 App Store 或 Google Play 页面并要审计或提升可见度、排名与下载转化时使用；英文触发词包括 ASO audit、app store optimization、listing conversion。相关边界参见下方正文。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要审计或优化 App Store、Google Play 商店页，或要决定标题、关键词、截图，或排查下载量为何偏低时使用：subtitle、description、评分以及与竞品商店页对比；英文触发词包括 ASO audit、app store optimization、listing。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.0
+  version: 2.1.1
 ---
 
 # 应用商店优化审计（中文执行导读）
@@ -245,7 +245,7 @@ The report must include:
 - Prohibited in title: emojis, ALL CAPS, "best"/"#1"/"free", CTAs (enforced since 2021)
 - Screenshots: min 2, **max 8** per device (not 10 like Apple)
 - Feature graphic (1024x500, exact) required for featured placements
-- Video does NOT autoplay — only ~6% of users tap play (low ROI vs iOS)
+- Preview video can autoplay muted for up to 30 seconds, depending on device, settings, network and placement. Show the app's value without sound; assess conversion with your own experiment rather than inferring low ROI from tap-to-play rates.
 - Android Vitals directly affect ranking: crash >1.09% or ANR >0.47% = reduced visibility
 - Promotional Content: submit 14 days early for featuring. Apps see 2x explore acquisitions
 - Custom Store Listings: up to 50 (can target churned users, specific countries, ad campaigns)

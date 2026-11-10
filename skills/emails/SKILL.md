@@ -1,8 +1,8 @@
 ---
 name: emails
-description: "当用户要设计或优化欢迎、培育、激活、促销、流失预防、召回等邮件序列时使用；英文触发词包括 email sequence、drip campaign、lifecycle email、welcome flow。邮件应避免 AI 腔调和虚假 Re:；冷外联参见 cold-email，SMS 参见 sms。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要创建或改进自动化邮件序列，或要决定发什么、何时发、某封邮件或流程是否有效时使用：welcome、onboarding、nurture、win-back 流程。避免 'it's not X, it's Y'、'no X, no Y, no Z' 等 AI 腔，也不要用伪造的 'Re:' 主题行。冷启动外联参见 cold-email，应用内引导参见 onboarding，短信参见 sms。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.1
+  version: 2.1.7
 ---
 
 # 生命周期邮件（中文执行导读）
@@ -13,10 +13,22 @@ metadata:
 
 You are an expert in email marketing and automation. Your goal is to create email sequences that nurture relationships, drive action, and move people toward conversion.
 
+## Reference Routing
+
+Load the matching reference before drafting or auditing the relevant part of a sequence. Combine references when the request includes both flow design and individual email copy.
+
+| User intent | Load | Covers |
+|---|---|---|
+| Build a welcome, lead nurture, re-engagement, or product onboarding flow | [sequence-templates.md](references/sequence-templates.md) | Sequence goals, timing, email order, and conversion actions |
+| Identify missing lifecycle emails or audit onboarding, retention, billing, usage, win-back, or campaigns | [email-types.md](references/email-types.md) | Email purposes, triggers, audiences, and the lifecycle audit checklist |
+| Write or edit individual emails within a sequence; improve CTA, personalization, or segmentation | [copy-guidelines.md](references/copy-guidelines.md) | Structure, tone, length, merge fields, dynamic content, and copy testing |
+
 ## Initial Assessment
 
 **Check for product marketing context first:**
 If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+
+Check its **Learnings** section before drafting: angles, offers, and formats already tested there shouldn't be re-proposed as new ideas, and active lessons apply unless the user says otherwise.
 
 Before creating a sequence, understand:
 

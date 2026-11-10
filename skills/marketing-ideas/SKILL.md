@@ -1,8 +1,8 @@
 ---
 name: marketing-ideas
-description: "当用户要为 SaaS 获取营销点子、渠道灵感或按目标筛选策略时使用；英文触发词包括 marketing ideas、growth ideas、ways to market、what should we try。完整计划参见 marketing-plan。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要为软件产品找营销点子或增长战术，或要在时间与预算有限、常规渠道已用尽时决定下一步试什么时使用：来自 139 条点子的库。具体渠道参见对应 Skill（ads、social、emails 等），完整计划参见 marketing-plan。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.1
+  version: 2.1.2
 ---
 
 # SaaS 营销创意库（中文执行导读）
@@ -170,6 +170,7 @@ When recommending ideas, provide for each:
 - **marketing-plan**: When the user wants a comprehensive plan instead of standalone ideas. Section 12 of the plan cross-references all 139 ideas here against AARRR stages and client-specific status.
 - **programmatic-seo**: For scaling SEO content (#4)
 - **competitors**: For comparison pages (#11)
+- **reverse-engineer-marketing**: For ideas drawn from how a specific company grew, with plays to copy
 - **emails**: For email marketing tactics
 - **free-tools**: For engineering as marketing (#15)
 - **referrals**: For viral growth (#93)

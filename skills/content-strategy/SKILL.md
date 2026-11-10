@@ -1,8 +1,8 @@
 ---
 name: content-strategy
-description: "当用户要决定应该创作什么内容、建立主题集群、编辑日历或内容路线图时使用；英文触发词包括 content strategy、topic clusters、content pillars。单篇文案参见 copywriting，SEO 审计参见 seo-audit，社交内容参见 social。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要规划内容、决定优先做哪个主题或哪一篇、或排查内容为何带不来客户时使用：topic cluster、编辑日历、与客户和搜索需求挂钩的内容路线图。撰写参见 copywriting，SEO 审计参见 seo-audit，社交内容参见 social。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.2
+  version: 2.1.8
 ---
 
 # 内容策略（中文执行导读）
@@ -58,6 +58,8 @@ Every piece of content must be searchable, shareable, or both. Prioritize in tha
 **Shareable content** creates demand. Spreads ideas and gets people talking.
 
 ### When Writing Searchable Content
+
+**The information-gain gate:** before committing to a searchable piece, read the current top results for its query and write one sentence on what yours will add that none of them have: original data, a real product example, a working tool or template, a clearer answer, a stronger opinion. If you can't write that sentence, don't write the piece. It will be the eleventh copy of the same article, and neither Google nor AI assistants have a reason to prefer it.
 
 - Target a specific keyword or question
 - Match search intent exactly—answer what the searcher wants
@@ -144,6 +146,8 @@ When the goal of a piece is backlinks specifically, format choice matters more t
 | Templates / frameworks | 0.68x |
 
 The counterintuitive read: **curating statistics earns ~5x the links of producing original research.** Writers link to whatever makes citation easiest — a maintained stat-roundup page is citation infrastructure, while original research often gets cited *via* the roundups that aggregate it. Implications: (1) publish a stats page for your category and keep it fresh — it's cheap and compounds, and citable one-line stats are also what LLMs lift, making it an AI-visibility play (see **ai-seo**); (2) when you do run original research, pair it with your own stat-roundup page that presents the findings as citable one-liners, so you capture the links your data generates. The formats at the bottom aren't dead — guides, templates, and thought leadership earn their keep on rankings, conversions, and brand. Judge each piece by the job it's for, and don't expect links from formats that don't earn them.
+
+To get those assets in front of the people who link, and to point their authority at the pages that need it, see **link-building**.
 
 For programmatic content at scale, see **programmatic-seo** skill.
 
@@ -338,7 +342,7 @@ Score each idea on four factors:
 
 | Idea | Customer Impact (40%) | Content-Market Fit (30%) | Search Potential (20%) | Resources (10%) | Total |
 |------|----------------------|-------------------------|----------------------|-----------------|-------|
-| Topic A | 8 | 9 | 7 | 6 | 8.0 |
+| Topic A | 8 | 9 | 7 | 6 | 7.9 |
 | Topic B | 6 | 7 | 9 | 8 | 7.1 |
 
 Score 1-10 per factor, multiply by the weight, sum for the total. Rank the list; make the top-scoring pieces first.
@@ -435,6 +439,7 @@ Visual or structured representation of how content interconnects.
 
 - **copywriting**: For writing individual content pieces
 - **seo-audit**: For technical SEO and on-page optimization
+- **link-building**: For earning links to the content and the pages it supports
 - **ai-seo**: For optimizing content for AI search engines and getting cited by LLMs
 - **programmatic-seo**: For scaled content generation
 - **site-architecture**: For page hierarchy, navigation design, and URL structure

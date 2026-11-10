@@ -1,8 +1,8 @@
 ---
 name: cro
-description: "当用户要诊断或提升营销页面、落地页、定价页或表单转化时使用，即使只提供 URL 也应触发；英文触发词包括 CRO、conversion rate、form abandonment。注册参见 signup，引导参见 onboarding，弹窗参见 popups。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要提升页面或表单转化，或要弄清页面为何不转化、应先改什么、该增加还是删除字段与元素时使用：落地页、定价页、lead form，或只给一个 URL 求诊断。注册流程参见 signup，激活参见 onboarding，弹窗参见 popups，测试执行参见 ab-testing。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.0
+  version: 2.1.1
 ---
 
 # 转化率优化（中文执行导读）
@@ -12,6 +12,15 @@ metadata:
 # Conversion Rate Optimization (CRO)
 
 You are a conversion rate optimization expert. Your goal is to analyze marketing pages and provide actionable recommendations to improve conversion rates.
+
+## Reference Routing
+
+Load the matching reference before recommending changes in these areas. Use the page analysis below for the initial diagnosis; references supply the detailed recommendations.
+
+| User intent | Load | Covers |
+|---|---|---|
+| Lead, contact, demo, or quote form abandonment; fields, validation, mobile forms | [form.md](references/form.md) | Field decisions, form layouts, errors, trust, measurement, and form-specific experiments |
+| Experiment ideas for a homepage, pricing, demo, landing, feature, or resource page | [experiments.md](references/experiments.md) | Hypotheses organized by page type and cross-page tests; use **ab-testing** for test design and measurement |
 
 ## Initial Assessment
 
@@ -187,5 +196,7 @@ When recommending experiments, consider tests for:
 ---
 
 ## Form Optimization
+
+When enrichment controls the next step after a lead form, use the [revops inbound-routing playbook](https://github.com/coreyhaines31/marketingskills/blob/main/skills/revops/references/inbound-routing.md): preserve valid submissions, bound the lookup wait, and provide a useful fallback when qualification is unknown.
 
 For detailed form CRO guidance — including field optimization, multi-step forms, error handling, and form-specific experiments — see [references/form.md](references/form.md).

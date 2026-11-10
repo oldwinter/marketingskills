@@ -1,8 +1,8 @@
 ---
 name: launch
-description: "当用户要规划产品、功能、品牌或 Product Hunt 发布时使用；英文触发词包括 launch strategy、go-to-market launch、Product Hunt、announcement。发布合作参见 co-marketing，目录提交参见 directory-submissions。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要规划产品或功能发布，或要判断是否已就绪、何时公布、如何获得关注时使用：Product Hunt、beta 与 early access、waitlist、发布 GTM、检查清单、release notes。发布后的持续营销参见 marketing-ideas，offer 设计参见 offers。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.2
+  version: 2.2.3
 ---
 
 # 产品发布（中文执行导读）
@@ -327,6 +327,9 @@ Continue using email, social, and in-app messaging to highlight improvements.
 **Signal active development:**
 Even small changelog updates remind customers your product is evolving. This builds retention and word-of-mouth—customers feel confident you'll be around.
 
+**Turn shipped code into announcements:**
+If you can read the product repo, generate the week's changelog, announcement drafts, and pages-to-update list straight from merged PRs. See [references/shipped-changes.md](references/shipped-changes.md).
+
 ---
 
 ## Launch Checklist
@@ -342,6 +345,7 @@ Even small changelog updates remind customers your product is evolving. This bui
 - [ ] Launch assets created (screenshots, demo video, GIFs)
 - [ ] Onboarding flow ready
 - [ ] Analytics/tracking in place
+- [ ] Site QA done if the launch includes a new site, redesign, or migration (see [references/site-launch-qa.md](references/site-launch-qa.md))
 
 ### Launch Day
 - [ ] Announcement email to list

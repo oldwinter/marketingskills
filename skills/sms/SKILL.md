@@ -1,8 +1,8 @@
 ---
 name: sms
-description: "当用户要规划、搭建或优化 SMS、MMS、WhatsApp 欢迎、弃购、售后、召回、促销或事务消息时使用；英文触发词包括 SMS marketing、WhatsApp Business API、click-to-WhatsApp、Klaviyo SMS、Twilio、A2P 10DLC、TCPA。邮件参见 emails，号码收集弹窗参见 popups。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要做 SMS、MMS 或 WhatsApp 营销，或要判断短信是否值得、某条消息是否合规时使用：弃购、召回与促销短信，WhatsApp 模板与 24 小时窗口，TCPA 与 A2P 10DLC 合规，SMS 与 email 取舍。邮件参见 emails，手机号收集弹窗参见 popups。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 1.1.1
+  version: 1.1.3
 ---
 
 # 短信与 WhatsApp 营销（中文执行导读）

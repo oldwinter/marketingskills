@@ -1,8 +1,8 @@
 ---
 name: pricing
-description: "当用户要决定价格、套餐、价值指标、免费试用、freemium 或审计定价页时使用；英文触发词包括 pricing tiers、Van Westendorp、willingness to pay、monetization、pricing page audit、AI-readable。应用内升级参见 paywalls，完整 offer 参见 offers。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要设定价格与套餐，或要决定收多少、是否涨价、如何迁移老客户时使用：tier、value metric、per-seat 与用量计费、freemium 与试用、支付意愿、定价页。应用内升级屏参见 paywalls，服务/课程/高客单 B2B 的 offer 参见 offers。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.2.2
+  version: 2.2.3
 ---
 
 # 定价与包装（中文执行导读）
@@ -167,7 +167,7 @@ Four questions that identify acceptable price range:
 3. Expensive but might consider
 4. A bargain
 
-Analyze intersections to find optimal pricing zone.
+Use intersections to identify perceived price acceptability and candidate prices to test. The named "Optimal Price Point" is a survey intersection, not proof of revenue or profit maximization. The four questions alone do not estimate conversion, churn or demand at a new price.
 
 ### MaxDiff Analysis
 

@@ -5,14 +5,14 @@
     "url": "https://corey.co"
   },
   "metadata": {
-    "description": "面向 AI Agent 的中文营销 Skills：转化优化、文案、SEO、付费广告与增长",
-    "version": "2.11.17",
+    "description": "面向 AI Agent 的中文营销 Skills：转化优化、文案、SEO、付费广告、转化跟踪、外链与增长",
+    "version": "2.15.0",
     "repository": "https://github.com/oldwinter/marketingskills"
   },
   "plugins": [
     {
       "name": "marketing-skills",
-      "description": "面向技术营销人员与创始人的 50 marketing skills，提供中文触发说明和执行导读，覆盖 CRO、文案、冷邮件、SEO、广告、定价、留存、RevOps、AARRR 营销计划、活动营销等工作流",
+      "description": "面向技术营销人员与创始人的 53 marketing skills，提供中文触发说明和执行导读，覆盖 CRO、文案、冷邮件、潜客开发、SEO、AI SEO、付费广告、转化跟踪、外链建设、竞品增长逆向拆解、SMS、广告创意、视频与图像生成、联合营销、流失预防、定价、推荐计划、收入运营、销售赋能、客户研究、站点架构、AARRR 营销计划、公关与活动营销等工作流",
       "source": "./"
     }
   ]

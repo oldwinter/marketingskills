@@ -1,8 +1,8 @@
 ---
 name: site-architecture
-description: "当用户要规划或重构页面层级、导航、URL、面包屑或内部链接时使用；英文触发词包括 sitemap、information architecture、site hierarchy。XML sitemap 属于技术 SEO，参见 seo-audit；结构化数据参见 schema。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要规划或重构网站，或要确定需要哪些页面、某个内容该放在哪里时使用：层级、导航、URL 结构、内链、建站工具与迁移；不含 XML sitemap（参见 seo-audit）。结构化数据参见 schema。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.0
+  version: 2.1.3
 ---
 
 # 网站信息架构（中文执行导读）
@@ -29,6 +29,7 @@ Gather this context (ask if not provided):
 - New site or restructuring an existing one?
 - If restructuring: what's broken? (high bounce, poor SEO, users can't find things)
 - Existing URLs that must be preserved (for redirects)?
+- What platform is it on, and is a platform change on the table? (For choosing a platform, adding a section to an existing site, or migrating, see [references/platforms-and-migration.md](references/platforms-and-migration.md).)
 
 ### 3. Site Type
 - SaaS marketing site
@@ -359,3 +360,4 @@ Mermaid diagram showing page relationships and navigation zones. Use `graph TD` 
 - **cro**: For optimizing individual pages for conversion
 - **schema**: For implementing breadcrumb and site navigation structured data
 - **competitors**: For comparison page frameworks and URL patterns
+- **launch**: For site go-live QA after a build or migration

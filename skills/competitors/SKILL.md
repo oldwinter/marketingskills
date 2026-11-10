@@ -1,8 +1,8 @@
 ---
 name: competitors
-description: "当用户要创建或审计竞品比较页、替代方案页、vs 页面或竞争定位内容时使用；英文触发词包括 alternative page、vs page、comparison page、competitive asset audit。深度画像参见 competitor-profiling，内部 battle card 参见 sales-enablement。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要创建或审计对比页与替代方案页（'X vs Y'、'X alternative'、'best X alternatives'），或要确认公开页面可以怎样描述竞品时使用：页面格式、合规表述与过期页面清理。竞品调研参见 competitor-profiling，内部 battle card 参见 sales-enablement。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.3.0
+  version: 2.3.3
 ---
 
 # 竞品比较与替代页（中文执行导读）

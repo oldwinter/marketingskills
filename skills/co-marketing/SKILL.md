@@ -1,8 +1,8 @@
 ---
 name: co-marketing
-description: "当用户要寻找联合营销伙伴、规划共同活动或构思合作机会时使用；英文触发词包括 co-marketing、partner marketing、joint campaign、cross-promotion。客户推荐参见 referrals，发布合作参见 launch。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要寻找联合营销伙伴或策划共同 campaign，或要判断伙伴是否合适、体量不匹配是否有影响、如何分工与分配线索时使用：integration partner、cross-promotion、co-branded content、joint webinar。推荐计划参见 referrals，发布合作参见 launch，活动执行参见 events。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.2
+  version: 2.1.3
 ---
 
 # 联合营销（中文执行导读）

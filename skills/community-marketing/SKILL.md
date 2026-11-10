@@ -1,8 +1,8 @@
 ---
 name: community-marketing
-description: "当用户要创建或发展 Discord、Slack、论坛、subreddit、品牌倡导者或社区驱动增长体系时使用；英文触发词包括 community strategy、community-led growth、ambassador program。相关边界参见下方正文。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要建立或增长线上社区，或要判断社区是否值得做、托管在哪、成员为何沉默时使用：Discord、Slack、论坛、参与度、community-led growth、advocate。推荐计划参见 referrals，创作者合作参见 influencer-marketing。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.1
+  version: 2.1.2
 ---
 
 # 社区营销（中文执行导读）
@@ -106,7 +106,7 @@ Design for the flywheel from day one. Every decision should ask: *Does this acce
 
 Before picking tactics, pick the **shape** of the community and match your effort to its stage. See **`references/community-models.md`** for:
 
-- **The 5 community models** — Support-Driven (GreenPal), Product-Development (Ydata), Education/Enablement (LiveAgent), Founder-Led (Bento, Postaga) — each with a "best when…" fit test tied to a primary goal.
+- **The 4 community models** (plus the common blend) — Support-Driven (GreenPal), Product-Development (Ydata), Education/Enablement (LiveAgent), Founder-Led (Bento, Postaga) — each with a "best when…" fit test tied to a primary goal.
 - **The Notion benchmark** — 300+ ambassadors, 1M+ template downloads, 25% of new users from community referrals. The north star for community-led growth at scale.
 - **The scaling-phase role shift** — Community Architect (0–100) → Manager (100–1,000) → Enabler (1,000+), and what to focus on in each.
 

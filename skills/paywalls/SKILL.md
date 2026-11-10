@@ -1,8 +1,8 @@
 ---
 name: paywalls
-description: "当用户要创建或优化应用内付费墙、升级屏、upsell、feature gate 或试用结束页时使用；英文触发词包括 paywall、upgrade modal、freemium conversion。公开定价页参见 cro，定价策略参见 pricing。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要创建或改进应用内付费墙与升级时机，或要决定何时、以多强力度让免费用户付费（应在其见到价值之后）时使用：升级屏、upsell modal、feature gate、额度用尽与试用到期页、移动订阅付费墙。公开定价页参见 cro，定价决策参见 pricing。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.0
+  version: 2.1.4
 ---
 
 # 付费墙与升级页（中文执行导读）
@@ -195,6 +195,8 @@ What you've accomplished:
 
 **For comprehensive experiment ideas**: See [references/experiments.md](references/experiments.md)
 
+**For consumer iOS/Android subscription apps** (paywall inside onboarding, yearly-first plans, trials and reminders, store fees, web checkout, revenue per download): See [references/mobile-subscription-paywalls.md](references/mobile-subscription-paywalls.md)
+
 ---
 
 ## Anti-Patterns to Avoid
@@ -203,6 +205,7 @@ What you've accomplished:
 - Hiding the close button
 - Confusing plan selection
 - Guilt-trip copy
+- Fake countdowns or "limited" offers with no real deadline
 
 ### Conversion Killers
 - Asking before value delivered

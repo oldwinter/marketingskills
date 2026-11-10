@@ -1,8 +1,8 @@
 ---
 name: programmatic-seo
-description: "当用户要用模板与数据规模化生成目录页、地点页、集成页、比较页等搜索页面时使用；英文触发词包括 programmatic SEO、pSEO、template pages、pages at scale。SEO 审计参见 seo-audit，内容策略参见 content-strategy。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要用模板与数据规模化生成 SEO 页面，或要判断某批页面能否排名、是否会显得单薄时使用：location、integration、comparison、directory 与 '[X] for [Y]' 页面，每页都要有真实价值。SEO 审计参见 seo-audit，内容规划参见 content-strategy。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.0
+  version: 2.1.3
 ---
 
 # 程序化 SEO（中文执行导读）
@@ -53,7 +53,7 @@ Hierarchy of data defensibility:
 5. Public (anyone can use—weakest)
 
 ### 3. Clean URL Structure
-**Use subfolders, not subdomains** — subfolders consolidate domain authority while subdomains split it:
+**Prefer subfolders to subdomains.** Google doesn't rank one above the other, but a subfolder inherits the main site's internal links and structure, while a subdomain needs its own (see [implementation-platforms.md](references/implementation-platforms.md)):
 - Good: `yoursite.com/templates/resume/`
 - Bad: `templates.yoursite.com/resume/`
 
@@ -162,6 +162,10 @@ You can layer multiple playbooks (e.g., "Best coworking spaces in San Diego").
 - Noindex very thin variations
 - Manage crawl budget thoughtfully
 - Separate sitemaps by page type
+
+### 6. Choose the Build Platform
+
+Check that the platform can hold the page count, refresh the data, render server-side HTML, branch on data for conditional sections, and control indexation per page. Prefer the existing site's CMS if it can; otherwise serve the set on a subpath of the main domain. Options and tradeoffs: [references/implementation-platforms.md](references/implementation-platforms.md).
 
 ---
 

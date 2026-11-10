@@ -1,8 +1,8 @@
 ---
 name: signup
-description: "当用户要优化注册、开户或试用激活流程并减少 dropoff 时使用；英文触发词包括 signup conversion、registration friction、trial signup、account creation。注册后体验参见 onboarding，非账户表单参见 cro。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要改进注册、账户创建与试用开通流程，或要决定删减哪些字段与步骤、是否必须绑卡时使用：SSO，以及账号尚未建立前的流失。注册之后参见 onboarding，不创建账号的 lead form 参见 cro。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.0
+  version: 2.1.1
 ---
 
 # 注册流程转化优化（中文执行导读）
@@ -354,6 +354,10 @@ Organized by:
 5. What happens immediately after signup?
 
 ---
+
+## Enrichment and Sales-Assisted Routing
+
+If a signup needs enriched company data for a sales-assist handoff, use the [revops inbound-routing playbook](https://github.com/coreyhaines31/marketingskills/blob/main/skills/revops/references/inbound-routing.md). Keep account creation separate from enrichment availability; a timeout or ambiguous company match must not become an implicit signup rejection.
 
 ## Related Skills
 

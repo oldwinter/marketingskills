@@ -59,7 +59,7 @@ class ValidateSkillsNameTests(unittest.TestCase):
         )
 
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("malformed YAML frontmatter", result.stdout)
+        self.assertIn("YAML frontmatter", result.stdout)
 
     def test_rejects_unterminated_frontmatter(self):
         result = run_validator(
@@ -68,7 +68,7 @@ class ValidateSkillsNameTests(unittest.TestCase):
         )
 
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("malformed YAML frontmatter", result.stdout)
+        self.assertIn("YAML frontmatter", result.stdout)
 
     def test_rejects_top_level_version(self):
         result = run_validator(

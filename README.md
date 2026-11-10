@@ -1,8 +1,8 @@
-> **中文 fork 提示：** 本仓库是 [`coreyhaines31/marketingskills`](https://github.com/coreyhaines31/marketingskills) 的非官方中文 fork，当前同步上游 commit 为 `dda3841f0b294e01e93b1541486beefbfab0915e`。
+> **中文 fork 提示：** 本仓库是 [`coreyhaines31/marketingskills`](https://github.com/coreyhaines31/marketingskills) 的非官方中文 fork，当前同步上游 commit 为 `7c187944fa63d149879459ba53ef4fd3c0364c50`。
 
 # Marketing Skills 中文版
 
-这是一套面向 AI Agent 的营销 Skill 集合，覆盖转化优化、文案、SEO、付费广告、分析、增长、留存、销售赋能、活动营销和市场策略。本 fork 为全部 50 个运行时 Skill 增加中文触发说明与中文执行导读，同时保留上游英文正文和 `references/` 作为精确技术契约。
+这是一套面向 AI Agent 的营销 Skill 集合，覆盖转化优化、文案、SEO、付费广告、分析、增长、留存、销售赋能、活动营销、转化跟踪、外链建设和竞品增长拆解。本 fork 为全部 53 个运行时 Skill 增加中文触发说明与中文执行导读，同时保留上游英文正文和 `references/` 作为精确技术契约。
 
 ## 安装中文版
 
@@ -55,6 +55,8 @@ Built by [Corey Haines](https://corey.co?ref=marketingskills). Need hands-on hel
 
 New to the terminal and coding agents? Check out the companion guide [Coding for Marketers](https://codingformarketers.com?ref=marketingskills).
 
+Want your agent to read your marketing accounts? Follow the [guided tool connection workflow](tools/SETUP.md) for scoped credentials and a first read-only result.
+
 **Contributions welcome!** Found a way to improve a skill or have a new one to add? [Open a PR](#contributing).
 
 Run into a problem or have a question? [Open an issue](https://github.com/oldwinter/marketingskills/issues) — we're happy to help. Upstream source of record: [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills).
@@ -64,9 +66,15 @@ Run into a problem or have a question? [Open an issue](https://github.com/oldwin
 The library is free and MIT-licensed. [Verified Partners](tools/REGISTRY.md#verified-partners) fund the work — vetted, disclosed tool integrations, listed alongside the neutral options and never influencing what the core skills recommend. The full rules and boundaries are in [tools/PARTNERS.md](tools/PARTNERS.md). [Become a partner →](https://marketing-skills.com/sponsorship)
 
 <!-- PARTNERS:START -->
-> ◆ **[Converly](https://converly.io?ref=marketingskills)** — *Conversion tracking / attribution.* Server-side conversion tracking that fires when someone submits a form, books a meeting, or starts a chat — passing click IDs and identifiers for Enhanced Conversions (Google) and high EMQ match rates (Meta), across 100+ tools. CLI + MCP so your agent sets it up in minutes. → [Integration guide](tools/integrations/converly.md)
+> ◆ **[Converly](https://converly.io)** — *Conversion tracking / attribution.* Server-side conversion tracking that fires when someone submits a form, books a meeting, or starts a chat — passing click IDs and identifiers for Enhanced Conversions (Google) and stronger match quality (Meta), across about 100 tools. CLI + MCP so your agent sets it up in minutes. → [Integration guide](tools/integrations/converly.md)
 
-> ◆ **[Ploy](https://ploy.ai?ref=marketingskills)** — *AI website & growth platform.* AI marketing platform built around a Webflow-grade website builder — site optimization, SEO/AEO, visitor identification, and ad creative in one, with WebMCP to expose site actions to AI assistants. → [Integration guide](tools/integrations/ploy.md)
+> ◆ **[Ploy](https://ploy.ai)** — *AI website & growth platform.* AI marketing platform built around a hosted website builder — an in-app agent that builds and publishes pages, PloyDB for pages at scale, routing to add pages to an existing site, built-in analytics and visitor identification, and a CLI for coding agents. → [Integration guide](tools/integrations/ploy.md)
+
+> ◆ **[AIsa](https://aisa.one)** — *SEO, search & social data.* One AIsa key, pay as you go, instead of a subscription to every data platform. Agents get SEO, search, social, and market data from Similarweb, Semrush, Ahrefs, DataForSEO, Tavily, Reddit, X, and more through REST or MCP, and pay only for the calls they make. → [Integration guide](tools/integrations/aisa.md)
+
+> ◆ **[Omnia](https://www.useomnia.com)** — *AI search visibility (AEO).* Omnia tracks how AI engines answer your customers' questions every day: visibility, citations, Share of Voice and sentiment for your brand and competitors. Connect the Omnia MCP to Claude and these skills run on real AI answers data instead of guesses. Or let your Omnia Agent turn it into prioritized work that you review and approve. → [Integration guide](tools/integrations/omnia.md)
+
+> ◆ **[Livestorm](https://livestorm.co)** — *Webinars & virtual events.* Browser-based platform for webinars, virtual events, and online meetings, with registration pages, live engagement, recordings, and analytics. A REST API, webhooks, and an official MCP server let agents create events, manage registrants, and pull attendance data. → [Integration guide](tools/integrations/livestorm.md)
 <!-- PARTNERS:END -->
 
 <!-- The Partners block above is generated from partners.json — run `node scripts/sync-partners.mjs` after editing it. -->
@@ -95,10 +103,10 @@ Skills reference each other and build on shared context. The `product-marketing`
 │ai-seo    │ │signup    │ │copy-edit │ │ad-creative │ │free-tools│ │sales-enable │ │mktg-psych │
 │site-arch │ │onboarding│ │cold-email│ │ab-testing  │ │churn-    │ │launch       │ │customer-  │
 │programm  │ │popups    │ │emails    │ │analytics   │ │ prevent  │ │pricing      │ │ research  │
-│schema    │ │paywalls  │ │social    │ │            │ │community │ │competitors  │ │           │
-│content   │ │          │ │video     │ │            │ │lead-magnt│ │comp-profile │ │           │
+│schema    │ │paywalls  │ │social    │ │            │ │community │ │competitors  │ │reverse-   │
+│content   │ │          │ │video     │ │            │ │lead-magnt│ │comp-profile │ │ eng-mktg  │
 │aso       │ │          │ │image     │ │            │ │co-mktg   │ │directory    │ │           │
-│          │ │          │ │sms       │ │            │ │          │ │prospecting  │ │           │
+│link-build│ │          │ │sms       │ │            │ │          │ │prospecting  │ │           │
 └────┬─────┘ └────┬─────┘ └────┬─────┘ └─────┬──────┘ └────┬─────┘ └──────┬──────┘ └─────┬─────┘
      │            │            │              │             │              │              │
      └────────────┴─────┬──────┴──────────────┴─────────────┴──────────────┴──────────────┘
@@ -117,56 +125,59 @@ See each skill's **Related Skills** section for the full dependency map.
 <!-- SKILLS:START -->
 | Skill | Description |
 |-------|-------------|
-| [ab-testing](skills/ab-testing/) | 当用户要规划、设计或实施 A/B 测试、对照实验或增长实验体系时使用；英文触发词包括 A/B test、split test、hypothesis、statistical significance。埋点实现参见... |
-| [ad-creative](skills/ad-creative/) | 当用户要生成、迭代或规模化广告标题、正文、视觉概念、创意审阅页或完整变体时使用；英文触发词包括 ad creative、RSA headlines、creative testing、creative review page、UGC... |
-| [ads](skills/ads/) | 当用户要规划、审计或优化 Google Ads、Meta、LinkedIn、X 等付费广告时使用；英文触发词包括 PPC、ROAS、CPA、retargeting、Performance Max、ABM、search terms... |
-| [ai-seo](skills/ai-seo/) | 当用户要提升内容在 AI 搜索和大模型答案中的可见度、引用率、品牌认知或推荐率时使用；英文触发词包括 AI SEO、AEO、GEO、LLMO、AI Overviews、AI citations、llms.txt、agent... |
-| [analytics](skills/analytics/) | 当用户要设置、改进或审计分析埋点与营销衡量时使用；英文触发词包括 GA4、GTM、event tracking、UTM、Mixpanel、Segment。归因模型参见 attribution，实验衡量参见 ab-testing。 Use... |
-| [aso](skills/aso/) | 当用户提供 App Store 或 Google Play 页面并要审计或提升可见度、排名与下载转化时使用；英文触发词包括 ASO audit、app store optimization、listing... |
-| [attribution](skills/attribution/) | 当用户要判断哪些营销活动真正带来转化与收入、选择归因模型或解释多工具数据冲突时使用；英文触发词包括 attribution、multi-touch、MMM、incrementality、dark social、first-party... |
-| [churn-prevention](skills/churn-prevention/) | 当用户要降低主动或非主动流失、设计取消流程、挽留方案、催收或召回策略时使用；英文触发词包括 churn、cancel flow、save offer、dunning、win-back。召回邮件参见 emails，升级墙参见... |
-| [co-marketing](skills/co-marketing/) | 当用户要寻找联合营销伙伴、规划共同活动或构思合作机会时使用；英文触发词包括 co-marketing、partner marketing、joint campaign、cross-promotion。客户推荐参见... |
-| [cold-email](skills/cold-email/) | 当用户要撰写 B2B 冷启动邮件、销售开发邮件或多触点跟进序列时使用；英文触发词包括 cold email、outbound、prospecting email、SDR、make it sound human。邮件应避免 AI... |
-| [community-marketing](skills/community-marketing/) | 当用户要创建或发展 Discord、Slack、论坛、subreddit、品牌倡导者或社区驱动增长体系时使用；英文触发词包括 community strategy、community-led growth、ambassador... |
-| [competitor-profiling](skills/competitor-profiling/) | 当用户提供竞争对手 URL 并要研究、画像或形成竞争情报档案时使用；英文触发词包括 competitor profile、competitive intelligence、competitor dossier。比较页参见... |
-| [competitors](skills/competitors/) | 当用户要创建或审计竞品比较页、替代方案页、vs 页面或竞争定位内容时使用；英文触发词包括 alternative page、vs page、comparison page、competitive asset audit。深度画像参见... |
-| [content-strategy](skills/content-strategy/) | 当用户要决定应该创作什么内容、建立主题集群、编辑日历或内容路线图时使用；英文触发词包括 content strategy、topic clusters、content pillars。单篇文案参见 copywriting，SEO 审计参见... |
-| [copy-editing](skills/copy-editing/) | 当用户已有营销文案并要审阅、润色、收紧、刷新、去除 AI 腔调或做内容审计时使用；英文触发词包括 edit this copy、proofread、copy sweep、refresh content、AI slop、de-slop... |
-| [copywriting](skills/copywriting/) | 当用户要撰写或改写首页、落地页、定价页、功能页、关于页或产品页文案，并避免 AI 腔调时使用；英文触发词包括 headline、CTA、value proposition、hero copy、AI slop、make it sound... |
-| [cro](skills/cro/) | 当用户要诊断或提升营销页面、落地页、定价页或表单转化时使用，即使只提供 URL 也应触发；英文触发词包括 CRO、conversion rate、form abandonment。注册参见 signup，引导参见... |
-| [customer-research](skills/customer-research/) | 当用户要规划客户研究、分析访谈/评价/工单等现有资料，或从线上聚集地提炼客户语言时使用；英文触发词包括 customer research、VOC、interview analysis、PMF survey、Sales... |
-| [directory-submissions](skills/directory-submissions/) | 当用户要把初创公司、SaaS、AI 产品、MCP server 或 Claude plugin 提交到目录、榜单与发布平台时使用；英文触发词包括 directory submission、Product Hunt、MCP... |
-| [emails](skills/emails/) | 当用户要设计或优化欢迎、培育、激活、促销、流失预防、召回等邮件序列时使用；英文触发词包括 email sequence、drip campaign、lifecycle email、welcome flow。邮件应避免 AI 腔调和虚假... |
-| [events](skills/events/) | 当用户要规划、执行、赞助、演讲或从活动获取 pipeline 时使用，包括 webinars、conference、trade show、meetup、dinner、workshop、virtual summit 和 user... |
-| [free-tools](skills/free-tools/) | 当用户要用计算器、生成器、检查器、模板或互动工具实现 engineering as marketing 时使用；英文触发词包括 free tool、calculator、generator、lead generation... |
-| [image](skills/image/) | 当用户要生成、编辑或制作营销图像、产品图、社交图、缩略图或视觉资产时使用；英文触发词包括 AI image、GPT Image、Flux、Midjourney、product screenshot、social graphic。视频参见... |
-| [influencer-marketing](skills/influencer-marketing/) | 当用户要寻找、筛选、联系或管理影响者、创作者和品牌大使合作时使用；英文触发词包括 influencer marketing、creator partnership、ambassador、UGC。联合营销参见... |
-| [launch](skills/launch/) | 当用户要规划产品、功能、品牌或 Product Hunt 发布时使用；英文触发词包括 launch strategy、go-to-market launch、Product Hunt、announcement。发布合作参见... |
-| [lead-magnets](skills/lead-magnets/) | 当用户要构思、创建或优化清单、模板、报告、课程、测验等 lead magnet 时使用；英文触发词包括 lead magnet、gated content、downloadable、content upgrade。表单和页面转化参见... |
-| [marketing-council](skills/marketing-council/) | 当用户要用多位真实营销专家的独立视角评审策略、挑战方案或形成共识时使用；英文触发词包括 marketing council、expert panel、what would experts say。具体战术仍应参见对应营销 Skill。... |
-| [marketing-ideas](skills/marketing-ideas/) | 当用户要为 SaaS 获取营销点子、渠道灵感或按目标筛选策略时使用；英文触发词包括 marketing ideas、growth ideas、ways to market、what should we try。完整计划参见... |
-| [marketing-loops](skills/marketing-loops/) | 当用户要设计可重复、可调度、带反馈的营销系统，而非一次性 campaign 时使用；英文触发词包括 marketing loop、growth loop、content loop、feedback loop、run this every... |
-| [marketing-plan](skills/marketing-plan/) | 当用户需要面向客户、公司或自有产品的完整 90 天与 12 个月营销计划或市场规模评估时使用；英文触发词包括 marketing plan、GTM plan、AARRR plan、fractional CMO、market... |
-| [marketing-psychology](skills/marketing-psychology/) | 当用户要把心理学、行为经济学或心智模型应用于营销信息、定价和用户行为时使用；英文触发词包括 marketing psychology、cognitive bias、persuasion、behavioral... |
-| [offers](skills/offers/) | 当用户要设计、评估或强化服务、课程、咨询、高客单 B2B 等完整 offer 时使用；英文触发词包括 offer design、value equation、bonuses、guarantee、risk reversal。定价参见... |
-| [onboarding](skills/onboarding/) | 当用户要优化注册后的激活、首次体验、aha moment、time to value 或 onboarding flow 时使用；英文触发词包括 activation rate、first session、users sign up... |
-| [paywalls](skills/paywalls/) | 当用户要创建或优化应用内付费墙、升级屏、upsell、feature gate 或试用结束页时使用；英文触发词包括 paywall、upgrade modal、freemium conversion。公开定价页参见 cro，定价策略参见... |
-| [popups](skills/popups/) | 当用户要创建或优化 popup、modal、overlay、slide-in、sticky bar 或 banner 时使用；英文触发词包括 exit intent、lead capture popup、announcement... |
-| [pricing](skills/pricing/) | 当用户要决定价格、套餐、价值指标、免费试用、freemium 或审计定价页时使用；英文触发词包括 pricing tiers、Van Westendorp、willingness to pay、monetization、pricing... |
-| [product-marketing](skills/product-marketing/) | 当用户要创建或更新产品定位、ICP、受众、差异化和基础营销上下文时使用；英文触发词包括 positioning、product context、ideal customer profile。新项目在调用其他营销 Skill 前优先使用本... |
-| [programmatic-seo](skills/programmatic-seo/) | 当用户要用模板与数据规模化生成目录页、地点页、集成页、比较页等搜索页面时使用；英文触发词包括 programmatic SEO、pSEO、template pages、pages at scale。SEO 审计参见... |
-| [prospecting](skills/prospecting/) | 当用户要寻找、筛选和建立 B2B SaaS、一般 B2B、本地商家或早期需求信号潜客清单时使用；英文触发词包括 prospecting、lead list、target accounts、find my first... |
-| [public-relations](skills/public-relations/) | 当用户要获取媒体报道、寻找记者、写 pitch、新闻劫持、准备 podcast 或处理公关危机时使用；这里的 PR 指 public relations，不是 pull request。英文触发词包括 press... |
-| [referrals](skills/referrals/) | 当用户要创建、优化或分析客户推荐、affiliate、ambassador 或口碑增长计划时使用；英文触发词包括 refer a friend、viral loop、affiliate payout。发布期传播参见... |
-| [revops](skills/revops/) | 当用户要设计收入运营、lead lifecycle、MQL/SQL、lead scoring、routing、CRM 自动化或营销销售交接时使用；英文触发词包括 RevOps、pipeline stages、data... |
-| [sales-enablement](skills/sales-enablement/) | 当用户要创建销售 deck、one-pager、异议处理、ROI 分析、demo 脚本、battle card、win-loss analysis、talk track 或 playbook 时使用；英文触发词包括 sales... |
-| [schema](skills/schema/) | 当用户要添加、修复或优化网站 schema markup 与 JSON-LD 时使用；英文触发词包括 structured data、schema.org、rich snippets、FAQ schema、Product... |
-| [seo-audit](skills/seo-audit/) | 当用户要审计、诊断或修复网站技术 SEO、索引、页面排名或流量下滑时使用，即使请求很模糊也应触发；英文触发词包括 SEO audit、crawl errors、Core Web Vitals。规模化建页参见... |
-| [signup](skills/signup/) | 当用户要优化注册、开户或试用激活流程并减少 dropoff 时使用；英文触发词包括 signup conversion、registration friction、trial signup、account creation。注册后体验参见... |
-| [site-architecture](skills/site-architecture/) | 当用户要规划或重构页面层级、导航、URL、面包屑或内部链接时使用；英文触发词包括 sitemap、information architecture、site hierarchy。XML sitemap 属于技术 SEO，参见... |
-| [sms](skills/sms/) | 当用户要规划、搭建或优化 SMS、MMS、WhatsApp 欢迎、弃购、售后、召回、促销或事务消息时使用；英文触发词包括 SMS marketing、WhatsApp Business... |
-| [social](skills/social/) | 当用户要为 LinkedIn、X、Instagram、TikTok、Facebook 等创建、排期、复用或优化内容，或做 social listening 时使用；英文触发词包括 content... |
-| [video](skills/video/) | 当用户要用 AI 工具或程序化框架创建、生成、仿制剪辑结构、录制产品 demo 或生产视频时使用；英文触发词包括 Remotion、Hyperframes、HeyGen、Veo、product demo video、record a... |
+| [ab-testing](skills/ab-testing/) | 当用户要规划、执行或解读 A/B 测试，或要判断结果是否真实、能否停止、哪个版本胜出、是否值得测试时使用：样本量、时长、显著性、假设与实验 backlog；英文触发词包括 A/B test、split... |
+| [ad-creative](skills/ad-creative/) | 当用户要撰写或评审广告创意，或要判断投放/淘汰哪条广告、hook 或 angle 时使用：Google、Meta、LinkedIn、TikTok 的 headlines、primary text... |
+| [ads](skills/ads/) | 当用户要规划、执行或修复 Google、Meta、LinkedIn 付费广告，或要判断广告是否值得做、渠道与预算如何分配、CPA 为何上升、是否关停 campaign 时使用：PPC、ROAS、Performance... |
+| [ai-seo](skills/ai-seo/) | 当用户要在 AI 回答（ChatGPT、Perplexity、AI Overviews）中被引用和推荐，或要弄清 AI 为何引用竞品、哪类内容会被引用、llms.txt 或某种页面格式是否值得做时使用：AEO、GEO、AI... |
+| [analytics](skills/analytics/) | 当用户要搭建或审计分析体系，或要确认某个指标算法是否正确、该埋什么事件、事件如何命名时使用：tracking... |
+| [aso](skills/aso/) | 当用户要审计或优化 App Store、Google Play 商店页，或要决定标题、关键词、截图，或排查下载量为何偏低时使用：subtitle、description、评分以及与竞品商店页对比；英文触发词包括 ASO audit、app... |
+| [attribution](skills/attribution/) | 当用户要判断哪些营销真正带来收入、某个渠道是否有效、该信哪套数字，或要衡量 podcast、dark social 的贡献时使用：归因模型、平台虚高、MMM、incrementality 与 holdout... |
+| [churn-prevention](skills/churn-prevention/) | 当用户要降低流失，或要弄清客户为何取消、该给折扣还是暂停、如何设计挽留与催收时使用：取消流程、exit survey、save offer、dunning 与失败支付恢复。召回邮件参见 emails，应用内升级屏参见 paywalls。... |
+| [co-marketing](skills/co-marketing/) | 当用户要寻找联合营销伙伴或策划共同 campaign，或要判断伙伴是否合适、体量不匹配是否有影响、如何分工与分配线索时使用：integration partner、cross-promotion、co-branded... |
+| [cold-email](skills/cold-email/) | 当用户要撰写或执行 B2B 冷启动外联，或要判断开场白、联系理由、邮件是否有效、为何无人回复时使用：cold email、follow-up、sending... |
+| [community-marketing](skills/community-marketing/) | 当用户要建立或增长线上社区，或要判断社区是否值得做、托管在哪、成员为何沉默时使用：Discord、Slack、论坛、参与度、community-led growth、advocate。推荐计划参见 referrals，创作者合作参见... |
+| [competitor-profiling](skills/competitor-profiling/) | 当用户要把竞品研究成带日期的档案，或要弄清对手的定价、对外宣称与动作，或要检验某个竞品结论是否公允时使用：定位、定价、功能、评价、SEO，并把观察到的事实与推断分开。比较页参见 competitors，battle card 参见... |
+| [competitors](skills/competitors/) | 当用户要创建或审计对比页与替代方案页（'X vs Y'、'X alternative'、'best X alternatives'），或要确认公开页面可以怎样描述竞品时使用：页面格式、合规表述与过期页面清理。竞品调研参见... |
+| [content-strategy](skills/content-strategy/) | 当用户要规划内容、决定优先做哪个主题或哪一篇、或排查内容为何带不来客户时使用：topic cluster、编辑日历、与客户和搜索需求挂钩的内容路线图。撰写参见 copywriting，SEO 审计参见 seo-audit，社交内容参见... |
+| [conversion-tracking](skills/conversion-tracking/) | 当用户要搭建、审计或修复 Google Ads、Meta、GA4、LinkedIn、TikTok 的转化跟踪，或排查转化缺失、重复计数时使用：GTM、pixel、CAPI、Enhanced Conversions、offline... |
+| [copy-editing](skills/copy-editing/) | 当用户要编辑、收紧、校对或刷新已有文案，或要判断某句该保留、删除还是修改时使用，不重写整篇。每次编辑都清除 AI 腔：'it's not X, it's Y' 式反转、'no X, no Y, no Z'... |
+| [copywriting](skills/copywriting/) | 当用户要撰写或改写页面文案（首页、落地页、定价页、功能页），或要决定用哪个 headline、承诺与信息主线时使用。先判断输入类型（空白... |
+| [cro](skills/cro/) | 当用户要提升页面或表单转化，或要弄清页面为何不转化、应先改什么、该增加还是删除字段与元素时使用：落地页、定价页、lead form，或只给一个 URL 求诊断。注册流程参见 signup，激活参见 onboarding，弹窗参见... |
+| [customer-research](skills/customer-research/) | 当用户要开展或综合客户研究，或要判断客户引述、评价与反馈的真实含义、可以安全得出什么结论、下一步该问什么时使用：访谈、问卷、VOC、persona、JTBD，以及从 Reddit 和评价中挖掘客户语言。用研究写文案参见... |
+| [directory-submissions](skills/directory-submissions/) | 当用户要把产品提交到创业、SaaS、AI、MCP 与评测目录，或要判断哪些目录值得投、收录是否有效时使用：Product Hunt、G2、Capterra、AlternativeTo、MCP registry、awesome... |
+| [emails](skills/emails/) | 当用户要创建或改进自动化邮件序列，或要决定发什么、何时发、某封邮件或流程是否有效时使用：welcome、onboarding、nurture、win-back 流程。避免 'it's not X, it's Y'、'no X, no Y,... |
+| [events](skills/events/) | 当用户要规划、执行、赞助或演讲活动，或要判断活动或展位是否值回成本时使用：webinar、conference、booth、meetup、到场率，以及活动后跟进转 pipeline。发布参见 launch，联合 webinar 参见... |
+| [free-tools](skills/free-tools/) | 当用户要把免费工具作为营销手段规划或实现，或要判断某个工具点子是否值得做、该选哪一个时使用：calculator、grader、generator 等用于获客、SEO 与外链的互动工具。可下载 lead magnet 参见... |
+| [image](skills/image/) | 当用户要创建、生成、编辑或优化营销图像，或要决定采用生成、设计还是拍摄方式时使用：博客头图、社交图、产品 mockup、banner、OG image。广告图参见 ad-creative，视频参见 video。 Use when the... |
+| [influencer-marketing](skills/influencer-marketing/) | 当用户要做创作者、influencer 或品牌大使合作，或要判断哪些创作者合适、付多少、买哪些权利、赞助是否有效时使用：筛选、合同、brief、UGC、newsletter 与播客赞助、FTC 披露。联盟分成参见... |
+| [launch](skills/launch/) | 当用户要规划产品或功能发布，或要判断是否已就绪、何时公布、如何获得关注时使用：Product Hunt、beta 与 early access、waitlist、发布 GTM、检查清单、release notes。发布后的持续营销参见... |
+| [lead-magnets](skills/lead-magnets/) | 当用户要规划或改进 lead magnet，或要决定用什么换取邮箱、索取多少信息（gating、表单字段）时使用：checklist、模板、ebook、gated guide、content upgrade。互动工具参见... |
+| [link-building](skills/link-building/) | 当用户要获取能提升排名与 AI 引用的外链和提及，或要弄清如何让对方链接、某种手法是否安全时使用：link gap、未链接提及、失效链接、guest post、best-of outreach。绝不购买可传递权重的链接：付费或互换位置一律... |
+| [marketing-council](skills/marketing-council/) | 当用户想要多位专家对某个营销决策的独立看法，或想知道某位著名营销人会怎么说时使用：模拟顾问团（Seth Godin、David Ogilvy、April Dunford、Byron Sharp... |
+| [marketing-ideas](skills/marketing-ideas/) | 当用户要为软件产品找营销点子或增长战术，或要在时间与预算有限、常规渠道已用尽时决定下一步试什么时使用：来自 139 条点子的库。具体渠道参见对应 Skill（ads、social、emails 等），完整计划参见... |
+| [marketing-loops](skills/marketing-loops/) | 当用户要让 AI Agent 按节奏或触发条件运行可重复的营销任务，或要定义每周/每日自动检查该做什么、记住什么、何时停止时使用：SEO 与广告巡检、流失监控、外联分诊。一次性点子参见 marketing-ideas，测试循环参见... |
+| [marketing-plan](skills/marketing-plan/) | 当用户需要为客户、被投企业或自有产品制定完整营销或 GTM 计划，或要在固定团队与预算下安排多项举措的优先级与顺序时使用：渠道、预算、团队、AARRR 目标、市场规模测算。先做定位参见 product-marketing，只要点子参见... |
+| [marketing-psychology](skills/marketing-psychology/) | 当用户要把心理学用于营销，或要解释买家为何这样行为与估值、某种说服手法是否诚实时使用：认知偏差、心智模型、anchoring、social proof、scarcity、loss aversion、framing。页面应用参见... |
+| [offers](skills/offers/) | 当用户要设计或强化 offer 本身，或要弄清为何卖不动、如何诚实地制造紧迫感时使用：value stacking、bonus、guarantee、scarcity、分期付款、upsell。最适合服务、课程、教练与高客单 B2B；自助式... |
+| [onboarding](skills/onboarding/) | 当用户要改进引导与激活，或要弄清新用户为何留不住、首次会话应完成什么时使用：first-run experience、aha moment、检查清单、空状态、time to value。注册流程参见 signup，引导邮件参见... |
+| [paywalls](skills/paywalls/) | 当用户要创建或改进应用内付费墙与升级时机，或要决定何时、以多强力度让免费用户付费（应在其见到价值之后）时使用：升级屏、upsell modal、feature gate、额度用尽与试用到期页、移动订阅付费墙。公开定价页参见... |
+| [popups](skills/popups/) | 当用户要创建或改进 popup、modal、slide-in、sticky bar、banner，或要判断它是否有用、是否扰人、何时展示时使用：exit intent、邮箱收集、滚动与时间触发、公告。弹窗之外的表单与页面参见 cro。... |
+| [pricing](skills/pricing/) | 当用户要设定价格与套餐，或要决定收多少、是否涨价、如何迁移老客户时使用：tier、value metric、per-seat 与用量计费、freemium 与试用、支付意愿、定价页。应用内升级屏参见 paywalls，服务/课程/高客单... |
+| [product-marketing](skills/product-marketing/) | 当用户要创建或更新产品营销上下文文档（.agents/product-marketing.md），或要确定其中应包含什么、定位与 ICP 是否清晰时使用：产品、ICP、定位、竞品、客户语言、品牌语气。新项目在调用其他营销 Skill... |
+| [programmatic-seo](skills/programmatic-seo/) | 当用户要用模板与数据规模化生成 SEO 页面，或要判断某批页面能否排名、是否会显得单薄时使用：location、integration、comparison、directory 与 '[X] for [Y]'... |
+| [prospecting](skills/prospecting/) | 当用户要为外联寻找并筛选潜客，或要决定先打谁、优先哪个信号、去哪里找有该痛点的买家时使用：购买信号、数据补全、邮箱验证、账户研究。发序列前先验证邮箱，绝不抓取 LinkedIn：在 Sales Navigator... |
+| [public-relations](skills/public-relations/) | 当用户要争取媒体报道，或要决定如何回应记者、某个故事是否具备新闻价值、如何应对公关危机时使用：pitch、新闻稿、媒体名单、HARO、op-ed、播客访谈准备、newsjacking；此处 PR 指 public relations，不是... |
+| [referrals](skills/referrals/) | 当用户要做推荐或联盟计划、口碑增长，或要决定奖励什么、付多少、先做哪个循环时使用：refer-a-friend、佣金与结算、partner program、'made with' 徽章、评价征集。发布期传播参见... |
+| [reverse-engineer-marketing](skills/reverse-engineer-marketing/) | 当用户想弄清另一家公司如何增长、哪些做法可以借鉴，或要还原竞品在什么时间做了什么时使用：用公开数据、历史存档、招聘信息、评价与其漏斗，按日期记录竞品动作并与自身数据对比，输出可执行打法并路由到对应... |
+| [revops](skills/revops/) | 当用户要设计收入运营，或要决定线索何时适合交给销售、销售与市场为何对线索质量判断不一致时使用：生命周期阶段、MQL 与 SQL、lead scoring、routing、交接、pipeline 阶段、CRM 自动化。外联文案参见... |
+| [sales-enablement](skills/sales-enablement/) | 当用户要制作销售物料，或要决定给 champion 或销售代表什么、如何回应异议、如何论证价值时使用：deck、one-pager、异议处理、demo 脚本、talk track、battle card、proposal、win-loss... |
+| [schema](skills/schema/) | 当用户要添加、修复或校验 schema markup（JSON-LD），或要判断某种类型是否适合某页面、某标记是否被允许时使用：product、review、recipe、FAQ、富结果资格（FAQ 已不再获得 Google... |
+| [seo-audit](skills/seo-audit/) | 当用户要审计或诊断 SEO、排查流量下跌、页面不排名，或要确认 canonical、hreflang、redirect 配置是否正确时使用：技术 SEO、索引、Google 算法更新、on-page 与标题、Core Web... |
+| [signup](skills/signup/) | 当用户要改进注册、账户创建与试用开通流程，或要决定删减哪些字段与步骤、是否必须绑卡时使用：SSO，以及账号尚未建立前的流失。注册之后参见 onboarding，不创建账号的 lead form 参见 cro。 Use when the... |
+| [site-architecture](skills/site-architecture/) | 当用户要规划或重构网站，或要确定需要哪些页面、某个内容该放在哪里时使用：层级、导航、URL 结构、内链、建站工具与迁移；不含 XML sitemap（参见 seo-audit）。结构化数据参见 schema。 Use when the... |
+| [sms](skills/sms/) | 当用户要做 SMS、MMS 或 WhatsApp 营销，或要判断短信是否值得、某条消息是否合规时使用：弃购、召回与促销短信，WhatsApp 模板与 24 小时窗口，TCPA 与 A2P 10DLC 合规，SMS 与 email... |
+| [social](skills/social/) | 当用户要为 LinkedIn、X、Instagram、TikTok、Facebook 制作自然流量内容，或要决定发什么、优先哪种格式、用哪个账号时使用：post、thread、carousel、短视频脚本、内容日历、从 commit 生成... |
+| [video](skills/video/) | 当用户要用 AI 工具或代码制作视频，或要决定采用录屏、AI 数字人、生成式还是模板化方案、如何可重复地量产时使用：产品 demo、AI 生成（Veo、Sora、HeyGen）、Remotion 程序化视频。发布渠道参见... |
 <!-- SKILLS:END -->
 
 ## Installation
@@ -270,6 +281,16 @@ npx skillkit install oldwinter/marketingskills --skill cro copywriting
 npx skillkit install oldwinter/marketingskills --list
 ```
 
+### Option 8: Claude Web Skill ZIPs
+
+Download the desired `<name>-claude-web.zip` from [Releases](https://github.com/oldwinter/marketingskills/releases/latest), then use **Customize → Skills → + Create skill → Upload a skill** in Claude. Each archive contains one skill. Account permissions and code execution must allow skills.
+
+The web-target archive uses an explicitly reviewed shorter description; its instructions and resources are preserved. The attached web manifest lists any skills whose description still needs review; newly created release notes also summarize omissions. Installing a ZIP does not configure local CLIs, MCP servers, credentials, or related skills. See [release packaging and verification](docs/skill-release-packaging.md) for archive contents, source variants, and unverified client limitations.
+
+### Option 9: Perplexity Computer Skill ZIPs
+
+Download the desired `<name>-perplexity.zip` from [Releases](https://github.com/oldwinter/marketingskills/releases/latest), then in Perplexity Computer use **Plugins → Add custom → Skill → Upload skill**. These archives keep the original skill files with `SKILL.md` at the root, which Perplexity requires; the source and Claude web ZIPs nest the skill in a folder and won't upload there. Installing a ZIP doesn't configure local CLIs, MCP servers, or related skills.
+
 ## Upgrading from v1.x to v2.0
 
 v2.0 renames 17 skills and consolidates `page-cro` + `form-cro` into a single `cro` skill. If you installed the v1.x skills, you'll have **stale old-name folders** in your install directory after upgrading — the new skills install alongside the old ones, so you'll see both `skills/page-cro/` and `skills/cro/`, etc. Clean them up:
@@ -370,6 +391,7 @@ You can also invoke skills directly:
 ### SEO & Discovery
 - `seo-audit` - Technical and on-page SEO
 - `ai-seo` - AI search optimization (AEO, GEO, LLMO)
+- `link-building` - Earned links and mentions on AI-cited pages
 - `programmatic-seo` - Scaled page generation
 - `site-architecture` - Page hierarchy, navigation, URL structure
 - `competitors` - Comparison and alternative pages
@@ -383,6 +405,7 @@ You can also invoke skills directly:
 
 ### Measurement & Testing
 - `analytics` - Event tracking setup
+- `conversion-tracking` - Pixels, conversion tags, server-side delivery, and tracking audits
 - `ab-testing` - Experiment design
 
 ### Retention
@@ -398,6 +421,7 @@ You can also invoke skills directly:
 - `marketing-psychology` - Mental models and psychology
 - `launch` - Product launches and announcements
 - `pricing` - Pricing, packaging, and monetization
+- `reverse-engineer-marketing` - Growth teardowns of any company, with plays to copy
 
 ### Sales & RevOps
 - `revops` - Lead lifecycle, scoring, routing, pipeline management

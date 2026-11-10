@@ -41,16 +41,23 @@ for skill_dir in "$SKILLS_DIR"/*/; do
         continue
     fi
 
-    # Frontmatter must start on line 1 and end at the next standalone delimiter.
-    first_line=$(sed -n '1p' "$skill_file" | tr -d '\r')
-    closing_line=$(awk 'NR > 1 { line=$0; sub(/\r$/, "", line); if (line == "---") { print NR; exit } }' "$skill_file")
-    if [[ "$first_line" != "---" || -z "$closing_line" ]]; then
+    # Frontmatter must start the file and have a closing marker. Body sections
+    # containing `---` must not supply skill metadata.
+    frontmatter=$(awk '
+        { sub(/\r$/, "") }
+        NR == 1 && $0 != "---" { exit 1 }
+        /^---$/ { count++; if (count == 2) exit; next }
+        count == 1 { print }
+        END { if (count != 2) exit 1 }
+    ' "$skill_file")
+
+    # Validate both marker boundaries before using the extracted metadata.
+    if [[ $? -ne 0 || -z "$frontmatter" ]]; then
         echo -e "${RED}❌ $skill_name${NC}"
-        echo "   Missing or malformed YAML frontmatter delimiters"
+        echo "   Missing or unclosed YAML frontmatter (---)"
         ((ISSUES++))
         continue
     fi
-    frontmatter=$(sed -n "2,$((closing_line - 1))p" "$skill_file" | sed 's/\r$//')
 
     # ===== NAME VALIDATION =====
     name_in_file=$(echo "$frontmatter" | grep "^name:" | sed 's/^name: //' | tr -d ' ')

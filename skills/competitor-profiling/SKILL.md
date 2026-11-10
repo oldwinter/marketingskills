@@ -1,8 +1,8 @@
 ---
 name: competitor-profiling
-description: "当用户提供竞争对手 URL 并要研究、画像或形成竞争情报档案时使用；英文触发词包括 competitor profile、competitive intelligence、competitor dossier。比较页参见 competitors，销售战卡参见 sales-enablement。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要把竞品研究成带日期的档案，或要弄清对手的定价、对外宣称与动作，或要检验某个竞品结论是否公允时使用：定位、定价、功能、评价、SEO，并把观察到的事实与推断分开。比较页参见 competitors，battle card 参见 sales-enablement，目标客户研究参见 prospecting，竞品增长路径参见 reverse-engineer-marketing。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.2
+  version: 2.1.8
 ---
 
 # 竞争对手画像（中文执行导读）
@@ -434,10 +434,12 @@ Only ask if not answered by context or input:
 ## Related Skills
 
 - **competitors**: For creating comparison/alternative pages from these profiles
+- **reverse-engineer-marketing**: For a dated teardown of how a competitor grew, which moves lined up with growth, and plays to copy
 - **prospecting**: For broader list-building qualification (this skill does deep research on specific accounts; prospecting builds the initial list)
 - **customer-research**: For mining reviews and community sentiment in depth
 - **content-strategy**: For using competitor content gaps to plan your own content
 - **seo-audit**: For auditing your own site relative to competitors
+- **link-building**: For turning competitors' referring domains into a link gap prospect list
 - **sales-enablement**: For turning profiles into battle cards and sales collateral
 - **ads**: For analyzing competitor ad strategies
 - **pricing**: For deeper pricing analysis informed by competitor profiles

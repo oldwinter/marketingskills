@@ -1,8 +1,8 @@
 ---
 name: public-relations
-description: "当用户要获取媒体报道、寻找记者、写 pitch、新闻劫持、准备 podcast 或处理公关危机时使用；这里的 PR 指 public relations，不是 pull request。英文触发词包括 press release、earned media、HARO、Qwoted、crisis communications、data breach statement。发布参见 launch。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要争取媒体报道，或要决定如何回应记者、某个故事是否具备新闻价值、如何应对公关危机时使用：pitch、新闻稿、媒体名单、HARO、op-ed、播客访谈准备、newsjacking；此处 PR 指 public relations，不是 pull request。目录提交参见 directory-submissions，发布参见 launch，面向潜客的冷启动外联参见 cold-email。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 1.2.0
+  version: 1.2.4
 ---
 
 # 公共关系与赢得媒体（中文执行导读）
@@ -156,3 +156,6 @@ Go to [podcast-guest-prep.md](references/podcast-guest-prep.md): research the sh
 
 ### "Build my press page"
 Use the checklist above. Most companies do this in an afternoon and forget about it for a year — that's fine.
+
+### "Get us more backlinks"
+PR earns the highest-ceiling links but takes the most effort. For reclamation, partner pages, best-X lists, and the rest of a link program, use the **link-building** skill and treat PR as one of its tactics.

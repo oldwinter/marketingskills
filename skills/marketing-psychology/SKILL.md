@@ -1,8 +1,8 @@
 ---
 name: marketing-psychology
-description: "当用户要把心理学、行为经济学或心智模型应用于营销信息、定价和用户行为时使用；英文触发词包括 marketing psychology、cognitive bias、persuasion、behavioral economics。定价实务参见 pricing，文案参见 copywriting。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户要把心理学用于营销，或要解释买家为何这样行为与估值、某种说服手法是否诚实时使用：认知偏差、心智模型、anchoring、social proof、scarcity、loss aversion、framing。页面应用参见 cro，定价手法参见 pricing，文案参见 copywriting。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.0
+  version: 2.1.1
 ---
 
 # 营销心理学（中文执行导读）

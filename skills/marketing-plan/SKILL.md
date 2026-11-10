@@ -1,8 +1,8 @@
 ---
 name: marketing-plan
-description: "当用户需要面向客户、公司或自有产品的完整 90 天与 12 个月营销计划或市场规模评估时使用；英文触发词包括 marketing plan、GTM plan、AARRR plan、fractional CMO、market sizing、TAM SAM SOM。定位上下文参见 product-marketing，单渠道执行参见对应 Skill。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
+description: "当用户需要为客户、被投企业或自有产品制定完整营销或 GTM 计划，或要在固定团队与预算下安排多项举措的优先级与顺序时使用：渠道、预算、团队、AARRR 目标、市场规模测算。先做定位参见 product-marketing，只要点子参见 marketing-ideas。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 1.2.2
+  version: 1.2.5
 ---
 
 # 营销计划（中文执行导读）
@@ -99,6 +99,11 @@ Full primer in `references/aarrr-framework.md`. Quick rule:
 - **Revenue** = monetization (pricing, upsells, bundles, ACV expansion)
 
 Brand and content are **cross-cutting**, not their own AARRR stage — they serve every stage.
+
+When the plan defines stage metrics, every rate divides matching closed
+windows: an activation rate counts only cohorts whose observation window has
+ended (a trial still inside its window is pending, not failed — keep it out of
+the denominator and label it pending).
 
 ## Marketing as investing — the north-star framing
 
