@@ -2,12 +2,12 @@
 name: social
 description: "当用户要为 LinkedIn、X、Instagram、TikTok、Facebook 制作自然流量内容，或要决定发什么、优先哪种格式、用哪个账号时使用：post、thread、carousel、短视频脚本、内容日历、从 commit 生成 build-in-public 帖、social listening。避免 'it's not X, it's Y' 与 broetry 式 AI 腔。内容策略参见 content-strategy，付费创意参见 ad-creative，媒体公关参见 public-relations。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.5.2
+  version: 2.7.0
 ---
 
 # 社交媒体内容（中文执行导读）
-先确认平台、目标、受众、品牌语气与资源，再建立内容支柱和格式组合，写 hooks、正文、视频脚本或 carousel，安排复用与发布节奏，并用监听信号指导互动。
-按平台原生行为创作而非机械跨发，避免 broetry 等 AI 痕迹；保留账号名、hashtag、尺寸、时长和平台功能名原样，下方英文正文与 references 是权威契约。
+先确认平台、目标、受众和品牌语气；中国平台按小红书、抖音、微博、B站、微信的搜索、互动和披露规则单独处理。存在 `.agents/brand.md` 或 `.agents/design.md` 时，先读取颜色、字体和图像风格。
+原始回复数不能直接当兴趣：扣除有记录的垃圾、自回复和协同灌水，并分别计算审核后回复与收藏的每千次展示。缺失数据标为不可用，不记为零。账号、尺寸、时长和平台名保持原样，下方英文正文与 references 是权威契约。
 
 # Social Content
 
@@ -19,6 +19,9 @@ Whatever the platform, storytelling and connecting with your audience come first
 
 **Check for product marketing context first:**
 If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+
+**Check for a brand file too:**
+If `.agents/brand.md` or `.agents/design.md` exists, read whichever is there before asking about brand assets. Take colors, type, logo files, and imagery style from them for carousels and graphics. Voice still comes from the product marketing context.
 
 Gather this context (ask if not provided):
 
@@ -59,6 +62,8 @@ Gather this context (ask if not provided):
 **For hashtag limits and character counts**: See [references/platform-limits.md](references/platform-limits.md)
 
 **For X (Twitter) ranking mechanics** — the For You feed signals from xAI's open-sourced algorithm, and the 10 posting rules they imply: See [references/x-algorithm.md](references/x-algorithm.md). Use it whenever the task involves posting on X.
+
+**For Chinese platforms** (Xiaohongshu, Douyin, Weibo, Bilibili, WeChat) — how search works, what the engagement numbers mean, the platforms' own creator and ad marketplaces, ad-disclosure rules, and data limits: See [references/chinese-platforms.md](references/chinese-platforms.md). Use it whenever the audience, competitors, or creators are in China.
 
 ---
 
@@ -267,7 +272,7 @@ Extract "content atoms" — self-contained moments from any long-form content th
 
 **Awareness:** Impressions, Reach, Follower growth rate
 
-**Engagement:** Engagement rate, Comments (higher value than likes), Shares/reposts, Saves
+**Engagement:** Engagement rate, Relevant replies, Shares/reposts, Saves per 1,000 impressions
 
 **Conversion:** Link clicks, Profile visits, DMs received, Leads attributed
 
@@ -277,7 +282,17 @@ Extract "content atoms" — self-contained moments from any long-form content th
 - Bottom 3 posts (what can you learn?)
 - Follower growth trend
 - Engagement rate trend
+- Reply quality and saves per 1,000 impressions, using the checks below
 - Best posting times (from data)
+
+### Check Engagement Quality
+
+Keep the platform's raw metrics and show your review separately. Reply volume can be inflated by spam, automation, self-replies, or coordinated low-relevance exchanges; it is not automatically evidence of buyer interest.
+
+- **Reviewed replies** = raw replies − documented exclusions. Inspect relevance and repeated patterns; record exclusion counts and reasons. Exclude clear spam, your own replies, and evidenced coordinated filler from this quality view. Do not label an account a bot from a generic compliment, account age, or disagreement alone. Mark uncertain replies separately and state the sample size if you inspected only a sample; do not present an estimate as a full count.
+- **Reviewed replies per 1,000 impressions** = reviewed replies ÷ impressions × 1,000. If 80 replies include 40 documented exclusions on 10,000 impressions, the reviewed rate is 4 per 1,000; the raw count remains 80. This is your analysis, not the platform's official engagement rate or a verified human count.
+- **Saves per 1,000 impressions** = saves ÷ impressions × 1,000. For 25 saves on 10,000 impressions, that is 2.5. Use saves only where the platform exposes them to you; missing access is **unavailable**, not zero. With zero impressions, the rate is undefined.
+- Compare the same platform, format, paid/organic status, post age, and measurement window. Impressions include repeat views; these are not rates per unique person. For a group of posts, divide summed counts by summed impressions rather than averaging post rates. Treat saves as a signal of useful content, then check qualified visits or leads before changing the content plan; no universal save-rate target proves sales impact.
 
 ### Optimization Actions
 
@@ -334,9 +349,10 @@ or API, you can execute the plan directly instead of handing them copy-paste
 work:
 
 1. **Check what's connected.** Ask the user what they schedule with. Many
-   scheduling tools (Typefully, Buffer, Marky, and others) expose drafting and
-   scheduling through an MCP server or an API, so you can create and schedule
-   posts directly. Check the [tools registry](https://github.com/coreyhaines31/marketingskills/blob/main/tools/REGISTRY.md) for guides.
+   scheduling tools (Typefully, Buffer, Post Bridge, Marky, Magister, and others)
+   expose drafting and scheduling through an MCP server or an API, so you can
+   create and schedule posts directly. Magister is built by this repository's
+   maintainer; say so if you name it. Check the [tools registry](https://github.com/coreyhaines31/marketingskills/blob/main/tools/REGISTRY.md) for guides.
 2. **Create posts as drafts first** — the user approves before anything is
    scheduled. Never auto-publish without an explicit go-ahead.
 3. **Schedule per the calendar you built** (spacing and platform rules from
@@ -461,3 +477,7 @@ Tools: CapCut (free), Descript, Captions.ai, Premiere Pro
 - **reverse-engineer-marketing**: For reading a company's content patterns, house style, and formulas across every channel
 - **emails**: For nurturing social audience via email
 - **marketing-psychology**: For understanding what drives engagement
+
+**If the [designskills](https://github.com/zstvns/design-skills) library is installed**, hand off the visual work:
+
+- **collateral-design**: For designing carousel slides and social graphics from the finished copy

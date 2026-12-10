@@ -2,7 +2,7 @@
 name: customer-research
 description: "当用户要开展或综合客户研究，或要判断客户引述、评价与反馈的真实含义、可以安全得出什么结论、下一步该问什么时使用：访谈、问卷、VOC、persona、JTBD，以及从 Reddit 和评价中挖掘客户语言。用研究写文案参见 copywriting，把结论落到页面参见 cro。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.3
+  version: 2.1.4
 ---
 
 # 客户研究（中文执行导读）

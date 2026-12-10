@@ -2,7 +2,7 @@
 name: events
 description: "当用户要规划、执行、赞助或演讲活动，或要判断活动或展位是否值回成本时使用：webinar、conference、booth、meetup、到场率，以及活动后跟进转 pipeline。发布参见 launch，联合 webinar 参见 co-marketing，社区项目参见 community-marketing，播客与媒体参见 public-relations，活动邮件参见 emails。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 1.1.1
+  version: 1.1.2
 ---
 
 # 活动营销（中文执行导读）
@@ -121,6 +121,12 @@ Events produce your highest-proof content — capture it deliberately:
 - **Counting badge scans as leads.** A scan is a person who walked slowly. Qualify before it enters the pipeline.
 - **Writing off "events" after one bad conference.** Each event is its own ecosystem — judge them individually, not as a single channel.
 - **Chasing the biggest conferences.** Size correlates with noise and audience dilution, not ROI — niche and regional events often win on cost-per-qualified-meeting.
+
+## Tool Integrations
+
+For implementation, see the [tools registry](https://github.com/coreyhaines31/marketingskills/blob/main/tools/REGISTRY.md); webinar platforms are listed under [Webinar](https://github.com/coreyhaines31/marketingskills/blob/main/tools/REGISTRY.md#webinar).
+
+- **AXL** ◆: live and automated webinars tied to CRM and follow-up ([axl.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/axl.md))
 
 ## Related Skills
 

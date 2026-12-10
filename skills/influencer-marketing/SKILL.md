@@ -2,7 +2,7 @@
 name: influencer-marketing
 description: "当用户要做创作者、influencer 或品牌大使合作，或要判断哪些创作者合适、付多少、买哪些权利、赞助是否有效时使用：筛选、合同、brief、UGC、newsletter 与播客赞助、FTC 披露。联盟分成参见 referrals，社区倡导者参见 community-marketing，把创作者内容当广告投放参见 ad-creative。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 1.4.3
+  version: 1.4.4
 ---
 
 # 影响者与创作者营销（中文执行导读）
@@ -193,7 +193,7 @@ For the community-led, unpaid advocate end of this (badges, recognition, communi
 
 For implementation, see the [tools registry](https://github.com/coreyhaines31/marketingskills/blob/main/tools/REGISTRY.md).
 
-| Tool | Best for | Guide |
+| Tool | Fits | Guide |
 |------|----------|-------|
 | **SparkToro** | Audience intelligence — where your ICP actually pays attention, and vetting a creator's real audience | [sparktoro.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/sparktoro.md) |
 

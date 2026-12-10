@@ -2,12 +2,12 @@
 name: marketing-plan
 description: "当用户需要为客户、被投企业或自有产品制定完整营销或 GTM 计划，或要在固定团队与预算下安排多项举措的优先级与顺序时使用：渠道、预算、团队、AARRR 目标、市场规模测算。先做定位参见 product-marketing，只要点子参见 marketing-ideas。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 1.2.5
+  version: 1.2.7
 ---
 
 # 营销计划（中文执行导读）
-先读取或创建客户 progress 状态，按 INIT 收集研究、市场规模证据与 17 项现状审计，再在 REVIEW 中逐节确认 13 个部分，最后在 FINALIZE 编译、校验并交付可粘贴到 Notion 的计划。
-尊重可恢复状态机，市场规模必须给出方法、范围、假设和置信度，绝不静默覆盖已完成计划；保留 AARRR、路径、文件名、预算和 Skill 名原样。
+先读取或创建客户 progress 状态，按 INIT、REVIEW、FINALIZE 推进，不跳步或静默覆盖已完成计划。优先级必须同时反映固定团队、预算、证据和依赖顺序。
+市场规模给出方法、范围、假设和置信度；AARRR、路径、文件名、预算和 Skill 名保持原样，下方英文正文与 references 是权威契约。
 
 # Marketing Plan
 
@@ -66,7 +66,7 @@ Save each confirmed section to the progress file as you go. The skill is resumab
 
 Compile all 13 sections into `final_plan.md`. Run a verification pass: confirm cross-references (marketing-ideas idea numbers, related skills, MCP integrations) are accurate; check for machine-specific paths that shouldn't ship; ensure the brand voice matches what was captured in the strategic frame.
 
-Optionally offer to publish to a shared GitHub repo (e.g., `{client-org}/{client-context}/marketing/plan.md`) if the user wants to share it with the team.
+Optionally offer to publish to a **private GitHub repo** (e.g., `{client-org}/{client-context}/marketing/plan.md`), only with explicit client authorization to share this plan with that repo's members. Plans contain confidential budgets, metrics, and funding details. Before cloning, copying, committing, or pushing, verify private visibility and confirm client authorization; if either is missing or cannot be verified, keep the plan local and explain the blocker.
 
 ## The 13-section plan structure
 
@@ -104,6 +104,20 @@ When the plan defines stage metrics, every rate divides matching closed
 windows: an activation rate counts only cohorts whose observation window has
 ended (a trial still inside its window is pending, not failed — keep it out of
 the denominator and label it pending).
+
+When the request fixes the shape of an allocation (exactly three channels, a
+stated total), the allocation is exactly those lines summing to exactly that
+total. Carve the experimental layer inside a channel's line and name it in
+the rationale ("$800 of the $5,000 paid-social line is held for creative
+tests"). A separate reserve row makes the channels sum to less than the total.
+This takes precedence over adding an experimental budget "on top" (below),
+which applies when the total is yours to set.
+
+When the request supplies a positioning line, quote it once in full and reuse
+its own words in each channel's message. A paraphrase that drops its terms
+reads as a different positioning; an angle that departs from it on purpose is
+labeled as the challenger. Every roadmap phase, the last included, names what
+ships and what it depends on.
 
 ## Marketing as investing — the north-star framing
 

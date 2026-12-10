@@ -2,12 +2,12 @@
 name: attribution
 description: "当用户要判断哪些营销真正带来收入、某个渠道是否有效、该信哪套数字，或要衡量 podcast、dark social 的贡献时使用：归因模型、平台虚高、MMM、incrementality 与 holdout 测试、self-reported attribution。埋点与 UTM 参见 analytics，像素与 CAPI 参见 conversion-tracking，CRM 收入参见 revops，AI 搜索盲区参见 ai-seo。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 1.2.2
+  version: 1.2.3
 ---
 
 # 营销归因（中文执行导读）
-先分清业务决策、数据源和身份链路，再比较平台归因、多触点、MMM、增量实验与自报归因的适用范围；需要自建时设计第一方 identity graph 与转化拼接。
-明确归因能回答和不能回答的问题，不把平台自报当真值；保留模型名、事件、UTM、代码和第三方域名原样，下方英文正文与 references 是权威契约。
+先分清是解释数字还是自建归因。B2B demo 先用开放式“你最初如何知道我们”，保留自由文本和 Other，再用销售首次通话的“为什么是现在”核对，并与已跟踪来源比较。
+平台自报不是真值；模型名、事件、UTM、代码和第三方域名保持原样，下方英文正文与 references 是权威契约。
 
 # Attribution
 
@@ -88,9 +88,11 @@ The most underused signal, and often the most honest for long cycles and dark so
 
 - **When it beats tracking:** long consideration cycles, high word-of-mouth, brand/community-led, or heavy dark-social (see §5). If a big slice of your journeys are "direct," you have a self-reported-shaped hole.
 - **Ask at the moment of conversion** (signup, first purchase, demo request) — highest recall, before memory fades.
-- **Wording:** open-ended ("How did you first hear about us?") captures dark social; a short pick-list is easier to quantify but pre-biases the answer. Best practice: pick-list of your known channels **plus a free-text "other/tell us more."**
+- **Wording:** start with open text ("How did you first hear about us?") for B2B demos so buyers can name a person, podcast, or community. A short pick-list is easier to quantify but pre-biases answers; when needed for reporting, retain free text and an "other" option.
 - **Treat it as a triangulation input, not gospel** — recall is fuzzy and people credit the *memorable* touch, not the first. **Discount survey share when turning it into credit** (e.g. 22% recall of YouTube is evidence of awareness, not a claim that YouTube deserves 22% of conversions). Pair with incrementality / platform deltas before writing an allocation rule.
 - On the build side, this is a form field written to your CRM/analytics as a person property — see Pillar B and `references/first-party-tracking.md`.
+
+**B2B demo forms:** use the [demo attribution playbook](references/demo-attribution.md) for the required-versus-optional trade-off, a rep's first-call "why now?" follow-up, and comparison of named answers with tracked sources.
 
 ### 5. Reconciling conflicting sources
 
@@ -209,14 +211,14 @@ Deliver an **attribution readout**, not a data dump:
 
 For implementation, see the [tools registry](https://github.com/coreyhaines31/marketingskills/blob/main/tools/REGISTRY.md). Key tools:
 
-| Tool | Best For | MCP | Guide |
+| Tool | Fits | MCP | Guide |
 |------|----------|:---:|-------|
-| **PostHog** | First-party attribution, identify/merge, funnels | - | [posthog.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/posthog.md) |
+| **PostHog** | First-party attribution, identify/merge, funnels | ✓ | [posthog.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/posthog.md) |
 | **GA4** | Web analytics, model comparison, user-id stitching | ✓ | [ga4.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/ga4.md) |
-| **Dub** | Short-link + click attribution | ✓ | [dub-co.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/dub-co.md) |
+| **Dub** | Short-link + click attribution | - | [dub-co.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/dub-co.md) |
 | **Segment** | CDP — route identify/track to every destination | - | [segment.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/segment.md) |
 | **HubSpot** | CRM lead-source + self-reported fields | ✓ | [hubspot.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/hubspot.md) |
-| **Salesforce** | CRM as revenue source of truth | - | [salesforce.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/salesforce.md) |
+| **Salesforce** | CRM as revenue source of truth | ✓ | [salesforce.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/salesforce.md) |
 | **Supermetrics** | Pull platform numbers into one place to reconcile | ✓ | [supermetrics.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/supermetrics.md) |
 | **RB2B** | De-anonymize B2B website visitors | - | [rb2b.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/rb2b.md) |
 

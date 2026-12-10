@@ -2,12 +2,12 @@
 name: marketing-loops
 description: "当用户要让 AI Agent 按节奏或触发条件运行可重复的营销任务，或要定义每周/每日自动检查该做什么、记住什么、何时停止时使用：SEO 与广告巡检、流失监控、外联分诊。一次性点子参见 marketing-ideas，测试循环参见 ab-testing。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 1.8.4
+  version: 1.9.1
 ---
 
 # 营销循环（中文执行导读）
-先确认循环的触发、生产、分发、反馈与再投入节点，再选择适配模板，定义节奏、负责人、输入输出、质量门槛和故障处理，并给出首轮运行方案。
-只有反馈能改变下一轮输入时才称为 loop；保留 cron、事件、状态、工具和指标原样，下方英文正文与 references 是权威契约。
+先确认触发、步骤、自检和停止条件，再定义节奏、负责人与故障处理。外联闭环要用真实回复反过来扩大名单、信号或信息，而不是只提高发送量。
+只有反馈能改变下一轮输入时才称为 loop；cron、事件、状态、工具和指标保持原样，下方英文正文与 references 是权威契约。
 
 # Marketing Loops
 
@@ -85,7 +85,7 @@ Default to time-of-day cron for review-style loops (weekly review, ranking watch
 
 ## The Catalog
 
-`references/loop-catalog.md` holds the full library — 60 marketing loops with thorough funnel coverage: SEO & Content, Paid, Earned/Social/Partnerships, Outbound, Activation, Retention, Revenue, Referral & Advocacy, and Ongoing Ops. Each is a complete, adaptable spec. Start there, pick the closest match, and tune it to the user's product, stage, and tooling.
+`references/loop-catalog.md` holds the full library — 61 marketing loops with thorough funnel coverage: SEO & Content, Paid, Earned/Social/Partnerships, Outbound, Activation, Retention, Revenue, Referral & Advocacy, and Ongoing Ops. Each is a complete, adaptable spec. Start there, pick the closest match, and tune it to the user's product, stage, and tooling.
 
 ## Running a whole channel: the SEO operator
 

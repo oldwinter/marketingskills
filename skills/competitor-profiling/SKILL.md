@@ -2,7 +2,7 @@
 name: competitor-profiling
 description: "当用户要把竞品研究成带日期的档案，或要弄清对手的定价、对外宣称与动作，或要检验某个竞品结论是否公允时使用：定位、定价、功能、评价、SEO，并把观察到的事实与推断分开。比较页参见 competitors，battle card 参见 sales-enablement，目标客户研究参见 prospecting，竞品增长路径参见 reverse-engineer-marketing。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.8
+  version: 2.1.9
 ---
 
 # 竞争对手画像（中文执行导读）
@@ -35,7 +35,7 @@ This skill supports two data source stacks. Check which MCPs are active before s
 
 | Stack | Scraping | SEO & Market Data | When to use |
 |---|---|---|---|
-| **Primary** | Firecrawl MCP | DataForSEO MCP | Preferred — richer data, site mapping, structured extraction |
+| **Primary** | Firecrawl MCP | DataForSEO MCP | When both are connected; adds site mapping and structured extraction |
 | **Alternative** | WebFetch (built-in) | Whatever SEO data source is connected: Ahrefs or Semrush MCP, Ubersuggest MCP, or similar | When Firecrawl or DataForSEO are unavailable |
 
 If neither Firecrawl nor DataForSEO is available but another SEO data source is, use the alternative stack; most cover the core profile fields. If no SEO data source is available, mark those metrics unavailable (never estimate them) and proceed with qualitative observations only.

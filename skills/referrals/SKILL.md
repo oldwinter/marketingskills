@@ -2,7 +2,7 @@
 name: referrals
 description: "当用户要做推荐或联盟计划、口碑增长，或要决定奖励什么、付多少、先做哪个循环时使用：refer-a-friend、佣金与结算、partner program、'made with' 徽章、评价征集。发布期传播参见 launch，创作者合作参见 influencer-marketing。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.2.4
+  version: 2.2.7
 ---
 
 # 推荐与联盟计划（中文执行导读）
@@ -72,7 +72,7 @@ If the product is on the natural end, consider **product-embedded viral mechanis
 
 ### Affiliate Programs
 
-For partner recruitment/activation, cohort economics, executable terms, reconciliation, and measured incremental growth, load [the operating playbook](references/affiliate-operations.md). This expands the existing affiliate branch instead of creating an overlapping skill.
+For partner recruitment/activation, cohort economics, executable terms, reconciliation, and measured incremental growth, load [the operating playbook](references/affiliate-operations.md).
 
 **Best for:**
 - Reaching audiences you don't have access to
@@ -267,7 +267,7 @@ Reviews are the other half of customer advocacy. For review-request programs, re
 
 For implementation, see the [tools registry](https://github.com/coreyhaines31/marketingskills/blob/main/tools/REGISTRY.md). Key tools for referral programs:
 
-| Tool | Best For | Guide |
+| Tool | Fits | Guide |
 |------|----------|-------|
 | **Rewardful** | Stripe-native affiliate programs | [rewardful.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/rewardful.md) |
 | **Tolt** | SaaS affiliate programs | [tolt.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/tolt.md) |

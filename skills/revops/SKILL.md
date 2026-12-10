@@ -2,12 +2,12 @@
 name: revops
 description: "当用户要设计收入运营，或要决定线索何时适合交给销售、销售与市场为何对线索质量判断不一致时使用：生命周期阶段、MQL 与 SQL、lead scoring、routing、交接、pipeline 阶段、CRM 自动化。外联文案参见 cold-email，邮件流程参见 emails。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.2.4
+  version: 2.2.6
 ---
 
 # 收入运营（中文执行导读）
-先统一生命周期定义、数据源与责任，再设计评分、路由、SLA、pipeline 阶段、自动化和异常处理，并建立每个交接点的质量与收入指标。
-先定义再自动化，保持单一事实来源；保留 CRM 字段、状态、SLA、公式和集成名原样，下方英文正文与 references 是权威契约。
+先统一生命周期定义、数据源与责任，再设计评分、路由、SLA、pipeline 和异常处理。计算 pipeline 前排除内部与测试账户，使用测试标记和完整域名精确匹配，不用 `LIKE '%test%'` 这类子串过滤。
+先定义再自动化，保持单一事实来源；CRM 字段、状态、SLA、SQL 和集成名保持原样，下方英文正文与 references 是权威契约。
 
 # RevOps
 
@@ -181,6 +181,15 @@ For form-submit enrichment, booking branches, missing-data fallbacks, and late r
 
 ### Pipeline Metrics
 
+Exclude internal and test accounts before calculating pipeline metrics. Use a CRM
+test-account flag and exact matches against your known internal and sandbox domains.
+A substring filter such as `LIKE '%test%'` also hides customers like `latest.example`.
+
+```sql
+WHERE COALESCE(is_test_account, FALSE) = FALSE
+  AND LOWER(TRIM(COALESCE(account_domain, ''))) NOT IN ('acme.example', 'sandbox.acme.example')
+```
+
 | Metric | What It Tells You |
 |--------|-------------------|
 | Stage conversion rates | Where deals die |
@@ -340,6 +349,7 @@ For implementation, see the [tools registry](https://github.com/coreyhaines31/ma
 | **Zapier** | Cross-tool automation and workflow glue | [zapier.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/zapier.md) |
 | **Introw** | Partner-sourced pipeline, commissions, deal registration, QBRs | [introw.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/introw.md) |
 | **Crossbeam** | Partner account overlaps and co-sell identification | [crossbeam.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/crossbeam.md) |
+| **AXL** ◆ | CRM, booking, payments and automations on one customer record, via hosted MCP | [axl.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/axl.md) |
 
 ---
 

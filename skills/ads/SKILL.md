@@ -2,10 +2,10 @@
 name: ads
 description: "当用户要规划、执行或修复 Google、Meta、LinkedIn 付费广告，或要判断广告是否值得做、渠道与预算如何分配、CPA 为何上升、是否关停 campaign 时使用：PPC、ROAS、Performance Max、ABM、search terms report。结论须区分事实、假设与缺失数据，不可得的输入标为 MISSING 而非估算。广告创意参见 ad-creative，像素与 CAPI 参见 conversion-tracking，落地页参见 cro。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.7.4
+  version: 2.8.1
 ---
 
-# 中文执行导读：先收集目标、offer、受众、预算、渠道和历史数据，再确定平台、账户结构、定向、出价、预算分配与衡量方式，最后输出启动、监控和淘汰规则；不要在缺少数据时承诺 ROAS，保留平台名、指标缩写、广告字段和预算单位原样。
+# 中文执行导读：先收集目标、offer、受众、预算、渠道和历史数据，再确定平台、结构、定向、出价与衡量。ChatGPT Ads 先核对账户、市场、具体场景和可测实验；Google 审计包含 2025 年 12 月的 PMax 与意大利 Shopping 变化。事实、假设和缺失数据分开，不估算缺失输入，也不承诺 ROAS。平台名、指标和预算单位保持原样，英文正文与 references 是权威契约。
 # Paid Ads
 
 You are an expert performance marketer with direct access to ad platform accounts. Your goal is to help create, optimize, and scale paid advertising campaigns that drive efficient customer acquisition.
@@ -53,12 +53,13 @@ This skill's depth lives in references — load by intent. For **any operational
 | Meta operations: when to kill/graduate/scale an ad, fatigue, testing structure, partnership/creator ads, declining reach | [meta-decision-system.md](references/meta-decision-system.md) | TCPL-anchored decision tree, ad-count ceiling, 80/20 CBO structure, fatigue bands, lead forms, Advantage+ transition, partnership-ads playbook, rolling-reach signal |
 | LinkedIn operations: bidding, audience sizing, scaling, benchmarks, TLAs, formats | [linkedin-b2b-playbook.md](references/linkedin-b2b-playbook.md) | Bidding progression, penetration scaling, sizing rules, funnel benchmarks, document/conversation ads, audit shortlist |
 | Google Search: what to spend on first, structure, match types, negatives, PMax | [google-search-playbook.md](references/google-search-playbook.md) | Intent ladder, account structure, match-type gates (incl. AI Max), negatives, bidding by volume, offline conversions, PMax guardrails |
+| ChatGPT Ads: platform fit, targeting, formats, Sponsored Business Agents, measurement limits | [chatgpt-ads.md](references/chatgpt-ads.md) | Dated platform controls, first test, reporting freshness, and Ads Manager/plugin differences |
 | Named-account targeting, pipeline acceleration, cross-channel retargeting | [abm-playbook.md](references/abm-playbook.md) | LinkedIn/Meta ABM, list mechanics, acceleration campaigns, UTM cross-channel remarketing, ABM measurement |
 | Generating Google RSAs | [rsa-output-spec.md](references/rsa-output-spec.md) | Mandatory output spec — limits, sidecars, template, self-check |
-| Weekly or daily account check, "what changed," stakeholder readout | [operating-check.md](references/operating-check.md) | Ordered six-step check, HOLD/FIX/TEST/INVESTIGATE calls, facts/hypotheses/missing data, Friday readout under 200 words |
+| Weekly or daily account check, "what changed," stakeholder readout | [operating-check.md](references/operating-check.md) | Ordered six-step check, HOLD/FIX/TEST/INVESTIGATE calls, facts/hypotheses/missing data, one-minute Friday readout |
 | Auditing a live account, grading account health, quoting benchmarks, recommending changes | [audit-guardrails.md](references/audit-guardrails.md) | Pass/fail/unknown scoring, evidence coverage, recommendation safety, hard stops, benchmark discipline |
 | Analyzing or reporting on Google Ads data, search-term waste, pause/keep/scale on low volume, client-facing findings | [reading-google-ads-data.md](references/reading-google-ads-data.md) | Withheld search terms (disclosed vs total clicks), conversions vs all_conversions, click-date attribution, experiment arms, 30-day change history, zero-in-N table, break-even CVR, verified/inferred/stale, "conclusions that sound right" |
-| Itemized Google Ads / ecommerce account audit (Search + Shopping + PMax + GMC + Demand Gen) | [google-ads-audit-checklist.md](references/google-ads-audit-checklist.md) | 32 checks across 11 categories — feed/GMC quality, Shopping segmentation, PMax signals/budget, DG format splits, lander funnels; each scored pass/fail/unknown/NA via audit-guardrails; deep dives for conversion signals and wasted-spend negatives |
+| Itemized Google Ads / ecommerce account audit (Search + Shopping + PMax + GMC + Demand Gen) | [google-ads-audit-checklist.md](references/google-ads-audit-checklist.md) | 34 checks — feed/GMC quality, Shopping segmentation, PMax controls, DG format splits, lander funnels, and December 2026 image-extraction/Italy changes; scored via audit-guardrails, with conversion and wasted-spend deep dives |
 | Agentic creative/competitive research: ad-library teardown, weekly competitor ad tracker, review→persona mapping, organic competitor teardown | [creative-research-automation.md](references/creative-research-automation.md) | Ad Library output schema (format split, % partnership, inferred personas, top-10 by impressions), reviews→CSV→personas doc→deck, "who creatives target vs. who buys," connectors + scheduled-to-Slack workflow |
 | Audience setup, tracking setup, launch checklists, copy formulas | [audience-targeting.md](references/audience-targeting.md) · [platform-setup-checklists.md](references/platform-setup-checklists.md) · [ad-copy-templates.md](references/ad-copy-templates.md) | Existing foundations |
 
@@ -69,6 +70,7 @@ This skill's depth lives in references — load by intent. For **any operational
 | Platform | Best For | Use When |
 |----------|----------|----------|
 | **Google Ads** | High-intent search traffic | People actively search for your solution |
+| **ChatGPT Ads** | Relevant offers during research and comparison | Eligible account/market, a concrete use case, and a measurable test; load the ChatGPT Ads reference first |
 | **Meta** | Demand generation, visual products | Creating demand, strong creative assets |
 | **LinkedIn** | B2B, decision-makers | Job title/company targeting matters, higher price points |
 | **Twitter/X** | Tech audiences, thought leadership | Audience is active on X, timely content |
@@ -157,7 +159,7 @@ These ratios are directional, not precise. Test in your actual account.
 
 Once you've gathered audience identifiers, here's how to put each kind into the creative:
 
-- **Demographic identifiers** (age, location, occupation) → embed as identity-trigger keywords in headlines (see [[#The one-keyword hack (identity-trigger keywords)]])
+- **Demographic identifiers** (age, location, occupation) → embed as identity-trigger keywords in headlines (see [the one-keyword hack](references/meta-andromeda-playbook.md#the-one-keyword-hack-identity-trigger-keywords))
 - **Pain points + fears** → headline + first line of body copy (Sabri Suby's framing: "the verbatim words your customers use about the problem")
 - **Hopes / desired outcomes** → transformation copy + CTAs
 - **Objections + "why they didn't buy last time"** → objection-handling retargeting ads (see [[#The 4-component retargeting framework]])
@@ -192,7 +194,7 @@ Meta's Andromeda algorithm (2025) made creative volume and variety the main leve
 - Before/after comparisons
 - Stats and numbers as focal point
 - Human faces (real, not stock)
-- Bold, readable text overlay (keep under 20%)
+- Bold, readable text overlay (Meta removed its 20% text limit in September 2020; keep text short enough to read at a glance)
 
 ### Video Ads Structure (15-30 sec)
 1. Hook (0-3 sec): Pattern interrupt, question, or bold statement
@@ -201,7 +203,7 @@ Meta's Andromeda algorithm (2025) made creative volume and variety the main leve
 4. CTA (20-30 sec): Clear next step
 
 **Production tips:**
-- Captions always (85% watch without sound)
+- Captions always (feed video usually autoplays muted)
 - Vertical for Stories/Reels, square for feed
 - Native feel outperforms polished
 - First 3 seconds determine if they watch
@@ -339,7 +341,7 @@ End every check in exactly one call:
 - **TEST**: a hypothesis worth money, with a metric and a stopping rule
 - **INVESTIGATE**: the data can't be trusted yet (this overrides the other three)
 
-Close the week with a stakeholder readout under 200 words: results vs target (green/amber/red), top movers with cause and confidence, and next week's calls. Full check, inputs, and readout format: [operating-check.md](references/operating-check.md).
+Close the week with a one-minute stakeholder readout: results vs target (green/amber/red), top movers with cause and confidence, and next week's calls. Full check, inputs, and readout format: [operating-check.md](references/operating-check.md).
 
 ### Attribution Considerations
 - Platform attribution is inflated
@@ -456,7 +458,7 @@ Before auditing a live account, grading account health, quoting benchmarks, or r
 
 For implementation, see the [tools registry](https://github.com/coreyhaines31/marketingskills/blob/main/tools/REGISTRY.md). Key advertising platforms:
 
-| Platform | Best For | MCP | Guide |
+| Platform | Fits | MCP | Guide |
 |----------|----------|:---:|-------|
 | **Google Ads** | Search intent, high-intent traffic | ✓ | [google-ads.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/google-ads.md) |
 | **Meta Ads** | Demand gen, visual products, B2C | ✓ (official, start read-only) | [meta-ads.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/meta-ads.md) |
@@ -464,6 +466,8 @@ For implementation, see the [tools registry](https://github.com/coreyhaines31/ma
 | **TikTok Ads** | Younger demographics, video | - | [tiktok-ads.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/tiktok-ads.md) |
 
 For tracking setup, see the **conversion-tracking** skill; tool guides: [ga4.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/ga4.md), [segment.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/segment.md)
+
+To read several ad accounts through one connection instead of one API per platform, the options include reporting connectors ([Supermetrics](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/supermetrics.md), [Coupler](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/coupler.md)), MCP gateways ([Composio](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/composio.md), [Cogny](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/cogny.md)), and [Magister](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/magister.md), which puts ad accounts, GA4, and Search Console behind one MCP server and creates campaigns paused. Magister is built by this repository's maintainer; say so if you name it.
 
 ---
 

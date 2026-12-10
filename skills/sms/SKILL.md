@@ -2,12 +2,12 @@
 name: sms
 description: "当用户要做 SMS、MMS 或 WhatsApp 营销，或要判断短信是否值得、某条消息是否合规时使用：弃购、召回与促销短信，WhatsApp 模板与 24 小时窗口，TCPA 与 A2P 10DLC 合规，SMS 与 email 取舍。邮件参见 emails，手机号收集弹窗参见 popups。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 1.1.3
+  version: 1.1.5
 ---
 
 # 短信与 WhatsApp 营销（中文执行导读）
-先确认地区、渠道、号码类型、同意记录、平台、目标和现状，再按 SMS/MMS/WhatsApp 的适用场景设计触发、模板类别、频率、quiet hours、退订与衡量方案。
-合规和渠道当前规则优先，法规与 Meta 计费可能变化，应核对官方要求；保留 STOP 等关键词、号码格式、模板类别、平台字段和法规名称原样。
+先确认地区、渠道、号码、同意记录和目标。每条营销短信都要用文字写出唯一动作，例如“回复 YES”或“领取：”加链接；发件人、价格和 STOP 文案不是 CTA。物流更新和登录码等事务消息除外。
+合规优先，并核对当前法规与 Meta 规则。STOP、号码格式、模板类别和平台字段保持原样，下方英文正文与 references 是权威契约。
 
 # SMS Marketing
 
@@ -144,6 +144,8 @@ The recipient gave you their phone number. Every send should pass: "would I be g
 ### 5. One CTA, one link
 Short links are mandatory (`klvy.co`, `txt.attn.tv`, branded short domain). Track UTM params on every link.
 
+Every marketing message states its one action in words, such as "Reply YES" or "Claim it:" before the link. The sender line, the price, and the compliance text ("Reply STOP to opt out") are not the ask, and a message that carries only those has no CTA. Transactional messages (a shipping update, a login code) are exempt. When the text is one placement in a campaign, it carries the same single ask as the email and the ad.
+
 ### 6. Sender identity, every send
 "From [Brand]:" or branded short code at the start of every message. Even on automated flows. Recipients can't see "from" address — they need it inline.
 
@@ -233,17 +235,17 @@ Optional Send 2 (24h later): Reminder + best-seller showcase
 
 ## Platform Selection
 
-| Platform | Best For | Native MCP | Cost Tier |
+| Platform | Fits | Native MCP | Cost Tier |
 |----------|----------|:---:|-----------|
 | **Klaviyo SMS** | DTC ecom already on Klaviyo email | ✓ | $$ |
 | **Postscript** | DTC Shopify ecom, deep integration | - | $$ |
-| **Attentive** | Mid-market+ ecom, full-service | - | $$$ |
-| **Twilio** | Custom builds, transactional, devs | - | $ (raw API) |
+| **Attentive** | Mid-market+ ecom, full-service | ✓ | $$$ |
+| **Twilio** | Custom builds, transactional, devs | ✓ | $ (raw API) |
 | **Brevo SMS** | EU-focused, email + SMS combo | ✓ | $ |
 | **SimpleTexting** | SMB, simple needs, ease of use | - | $ |
-| **Customer.io** | Behavior-based automation + SMS | - | $$ |
+| **Customer.io** | Behavior-based automation + SMS | ✓ | $$ |
 
-**Quick picks**:
+**By situation**:
 - Already on Klaviyo for email + DTC/ecom → **Klaviyo SMS** (no second platform to learn)
 - Shopify ecom, want deeper SMS-specific features → **Postscript**
 - Building custom SMS into a product → **Twilio**
@@ -331,16 +333,16 @@ Keep recommendations specific. Don't say "send an SMS at the right time" — say
 
 For implementation, see the [tools registry](https://github.com/coreyhaines31/marketingskills/blob/main/tools/REGISTRY.md). Key SMS tools:
 
-| Tool | Best For | MCP | Guide |
+| Tool | Fits | MCP | Guide |
 |------|----------|:---:|-------|
 | **Klaviyo** | E-commerce email + SMS combined | ✓ | [klaviyo.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/klaviyo.md) |
 | **Postscript** | Shopify DTC SMS, deepest Shopify integration | - | [postscript.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/postscript.md) |
-| **Attentive** | Mid-market+ DTC SMS, full-service | - | [attentive.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/attentive.md) |
-| **Twilio** | Raw API for custom builds, transactional, dev-first | - | [twilio.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/twilio.md) |
+| **Attentive** | Mid-market+ DTC SMS, full-service | ✓ | [attentive.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/attentive.md) |
+| **Twilio** | Raw API for custom builds, transactional, dev-first | ✓ | [twilio.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/twilio.md) |
 | **Plivo** | Twilio alternative, lower per-send cost | - | [plivo.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/plivo.md) |
 | **AudienceTap** | AI-forward DTC, on-pack QR opt-in | - | [audiencetap.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/audiencetap.md) |
 | **Brevo** | EU email + SMS, SMB-friendly | ✓ | [brevo.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/brevo.md) |
-| **Customer.io** | Behavior-based SMS automation | - | [customer-io.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/customer-io.md) |
+| **Customer.io** | Behavior-based SMS automation | ✓ | [customer-io.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/customer-io.md) |
 
 ---
 

@@ -2,7 +2,7 @@
 name: schema
 description: "当用户要添加、修复或校验 schema markup（JSON-LD），或要判断某种类型是否适合某页面、某标记是否被允许时使用：product、review、recipe、FAQ、富结果资格（FAQ 已不再获得 Google 富结果）、Search Console 报错。整体 SEO 参见 seo-audit，AI 搜索参见 ai-seo。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.1
+  version: 2.1.2
 ---
 
 # Schema 结构化数据（中文执行导读）

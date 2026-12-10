@@ -2,7 +2,7 @@
 name: lead-magnets
 description: "当用户要规划或改进 lead magnet，或要决定用什么换取邮箱、索取多少信息（gating、表单字段）时使用：checklist、模板、ebook、gated guide、content upgrade。互动工具参见 free-tools，后续培育序列参见 emails，收集邮箱的弹窗参见 popups。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.4
+  version: 2.1.5
 ---
 
 # 获客磁铁（中文执行导读）

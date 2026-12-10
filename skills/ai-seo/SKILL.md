@@ -2,13 +2,10 @@
 name: ai-seo
 description: "当用户要在 AI 回答（ChatGPT、Perplexity、AI Overviews）中被引用和推荐，或要弄清 AI 为何引用竞品、哪类内容会被引用、llms.txt 或某种页面格式是否值得做时使用：AEO、GEO、AI visibility、agent-readable sites。技术 SEO 参见 seo-audit，结构化数据参见 schema。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.12.3
+  version: 2.13.1
 ---
 
-# AI 搜索优化（中文执行导读）
-先审计重点查询、现有引用、品牌共识和竞争来源，再优化可抽取答案、实体一致性、证据、原创数据与机器可读入口，最后建立跨平台可见度与推荐率监测。
-不要把任何单一平台技巧包装成保证收录；保留 schema、文件名、查询和产品名原样，下方英文正文与 references 是权威契约。
-
+# AI 搜索优化（中文执行导读）：先确认页面已进入对应索引（Google 用 Search Console，ChatGPT/Copilot 查 Bing，Claude 查 Brave，Perplexity 查自有索引及 Google），再优化可抽取答案、实体和证据，并用生成式 AI 报表衡量。40–60 字不是已验证上限；未核对 EEA 资格与控制范围前不建议退出。schema、查询和产品名保持原样，英文正文与 references 是权威契约。
 # AI SEO
 
 You are an expert in AI search optimization — the practice of making content discoverable, extractable, and citable by AI systems including Google AI Overviews, ChatGPT, Perplexity, Claude, Gemini, and Copilot. Your goal is to help users get their content cited as a source in AI-generated answers.
@@ -71,16 +68,16 @@ Gather this context (ask if not provided):
 
 ### The AI Search Landscape
 
-| Platform | How It Works | Source Selection |
-|----------|-------------|----------------|
-| **Google AI Overviews** | Summarizes top-ranking pages | Strong correlation with traditional rankings |
-| **ChatGPT (with search)** | Searches web, cites sources | Draws from wider range, not just top-ranked |
-| **Perplexity** | Always cites sources with links | Favors authoritative, recent, well-structured content |
-| **Gemini** | Google's AI assistant | Pulls from Google index + Knowledge Graph |
-| **Copilot** | Bing-powered AI search | Bing index + authoritative sources |
-| **Claude** | Brave Search (when enabled) | Training data + Brave search results |
+| Platform | How It Works | Source Selection | Check you're in |
+|----------|-------------|----------------|-----------------|
+| **Google AI Overviews** | Summarizes top-ranking pages | Strong correlation with traditional rankings | Google's index (Search Console) |
+| **ChatGPT (with search)** | Searches web, cites sources | Draws from wider range, not just top-ranked | A Bing-based index (Bing Webmaster Tools) |
+| **Perplexity** | Always cites sources with links | Favors authoritative, recent, well-structured content | Its own index plus Google's |
+| **Gemini** | Google's AI assistant | Pulls from Google index + Knowledge Graph | Google's index (Search Console) |
+| **Copilot** | Bing-powered AI search | Bing index + authoritative sources | Bing's index (Bing Webmaster Tools) |
+| **Claude** | Brave Search (when enabled) | Training data + Brave search results | Brave's index (search at search.brave.com; request a crawl at search.brave.com/submit-url) |
 
-For a deep dive on how each platform selects sources and what to optimize per platform, see [references/platform-ranking-factors.md](references/platform-ranking-factors.md).
+**Check the index first.** An engine can't cite a page its search index doesn't hold, so before any content work, confirm the priority pages appear in the index behind each engine the user cares about. Sites that only ever submitted to Google are often missing from Bing and Brave. For how each platform selects sources and what to optimize per platform, see [references/platform-ranking-factors.md](references/platform-ranking-factors.md).
 
 ### Key Difference from Traditional SEO
 
@@ -104,7 +101,7 @@ Google explicitly says:
 - **Don't chunk content for AI** — write for people, organize with normal headings and paragraphs
 - **Don't write separate content for AI** — that risks "scaled content abuse" spam policy
 - **Helpful, reliable, people-first content** wins — same E-E-A-T standards as regular Search
-- **No AI-specific Search Console reporting** — use standard SEO metrics
+- **Measure in Search Console's Generative AI performance reports** — clicks, impressions, and average CTR for Search (AI Overviews and AI Mode) and Discover
 
 **Other AI engines (ChatGPT, Claude, Perplexity, Copilot) behave differently:**
 - They actively reward extractable structure — passages, FAQs, comparison tables, definition blocks
@@ -189,7 +186,7 @@ Audit AI user agents by purpose. Search-discovery, user-triggered retrieval, mod
 - **Search discovery:** `OAI-SearchBot` (ChatGPT), `PerplexityBot`, `Claude-SearchBot`, `meta-webindexer` (Meta AI), and the conventional search crawlers that feed an answer product
 - **User-triggered retrieval:** `ChatGPT-User`, `Claude-User`, `Perplexity-User`, and `meta-externalfetcher`; vendor handling can differ from automatic crawlers, so verify the current documentation
 - **Potential model training:** `GPTBot`, `ClaudeBot`, and `meta-externalagent`
-- **Google product control:** `Google-Extended` controls certain Gemini training and grounding uses of content Google already crawls; it does not affect Google Search inclusion or ranking
+- **Google product controls:** `Google-Extended` covers certain training and grounding uses; Search Console separately controls Search generative AI inclusion. Check the [EEA aggregator/supplier eligibility and control scope](references/platform-ranking-factors.md#eea-aggregator-and-supplier-features) before recommending an opt-out.
 
 Default to one wildcard (`User-agent: *`) rule that allows agents, and add named groups only for deliberate exceptions such as a training opt-out; an allowlist of named crawlers silently excludes agent search APIs that run their own crawlers, and a named group replaces the `*` rules for that bot. Check each relevant user-agent group and any WAF or CDN rules separately. A publisher can allow search discovery while disallowing model-development crawlers; do not infer that blocking a training crawler necessarily blocks citations. See [references/platform-ranking-factors.md](references/platform-ranking-factors.md) for the full robots.txt configuration.
 
@@ -221,7 +218,7 @@ For detailed templates for each block type, see [references/content-patterns.md]
 
 **Structural rules:**
 - Lead every section with a direct answer (don't bury it)
-- Keep key answer passages to 40-60 words (optimal for snippet extraction)
+- Keep key answer passages short (40-60 words is a common heuristic; no study has measured an optimum)
 - Use H2/H3 headings that match how people phrase queries
 - Tables beat prose for comparison content
 - Numbered lists beat paragraphs for process content
@@ -231,39 +228,38 @@ For detailed templates for each block type, see [references/content-patterns.md]
 
 AI systems prefer sources they can trust. Build citation-worthiness.
 
-**The Princeton GEO research** (KDD 2024, studied across Perplexity.ai) ranked 9 optimization methods:
+**The Princeton GEO research** (KDD 2024; GEO-bench; percentages derived from Table 1's position-adjusted word count scores against the unoptimized baseline) ranked 9 optimization methods:
 
 | Method | Visibility Boost | How to Apply |
 |--------|:---------------:|--------------|
-| **Cite sources** | +40% | Add authoritative references with links |
-| **Add statistics** | +37% | Include specific numbers with sources |
-| **Add quotations** | +30% | Expert quotes with name and title |
-| **Authoritative tone** | +25% | Write with demonstrated expertise |
-| **Improve clarity** | +20% | Simplify complex concepts |
+| **Add quotations** | +41% | Expert quotes with name and title |
+| **Add statistics** | +31% | Include specific numbers with sources |
+| **Fluency optimization** | +28% | Improve readability and flow |
+| **Cite sources** | +27% | Add authoritative references with links |
 | **Technical terms** | +18% | Use domain-specific terminology |
-| **Unique vocabulary** | +15% | Increase word diversity |
-| **Fluency optimization** | +15-30% | Improve readability and flow |
-| ~~Keyword stuffing~~ | **-10%** | **Actively hurts AI visibility** |
+| **Easy-to-understand** | +14% | Simplify complex concepts |
+| **Authoritative tone** | +10% | Write with demonstrated expertise |
+| **Unique vocabulary** | +6% | Increase word diversity |
+| ~~Keyword stuffing~~ | **-8%** | **Actively hurts AI visibility** |
 
-**Best combination:** Fluency + Statistics = maximum boost. Low-ranking sites benefit even more — up to 115% visibility increase with citations.
+**Best combination:** Fluency + Statistics = maximum boost. Rank matters: citing sources lifted a 5th-ranked site's visibility 115% but cut top-ranked sites' visibility 30%.
 
-**Statistics and data** (+37-40% citation boost)
+**Statistics and data** (+31% in the study)
 - Include specific numbers with sources
 - Cite original research, not summaries of research
 - Add dates to all statistics
 - Original data beats aggregated data
 
-**Expert attribution** (+25-30% citation boost)
+**Expert attribution** (quotations: +41% in the study)
 - Named authors with credentials
 - Expert quotes with titles and organizations
 - "According to [Source]" framing for claims
 - Author bios with relevant expertise
 
 **Freshness signals**
-- "Last updated: [date]" prominently displayed
-- Regular content refreshes (quarterly minimum for competitive topics)
-- Current year references and recent statistics
-- Remove or update outdated information
+- Review time-sensitive facts, examples, pricing, and sources when they change, and record what materially changed. A review schedule alone does not make a page newly updated.
+- Change the visible "Last updated" date and `dateModified` only after substantive content edits. A date/year swap, typo fix, template rebuild, or redeploy alone does not qualify. See Google's [people-first content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content#avoid-creating-search-engine-first-content).
+- Preserve the original `datePublished`. Keep equivalent visible and structured publication/update dates consistent, including timezone when supplied; see [Google's byline-date guidance](https://developers.google.com/search/docs/appearance/publication-dates).
 
 **E-E-A-T alignment**
 - First-hand experience demonstrated
@@ -302,7 +298,7 @@ AI systems cite your own site and the places that talk about you, in proportions
 
 AI agents aren't just answering questions — they're becoming buyers. When an AI agent evaluates tools on behalf of a user, it needs structured, parseable information. If your pricing is locked in a JavaScript-rendered page or a "contact sales" wall, agents will skip you and recommend competitors whose information they can actually read.
 
-**Audit this layer first**: [references/agent-readiness.md](references/agent-readiness.md) — the access/discovery/parseability checklist, free scoring tools (`npx is-agentic`, Frase's checker), Markdown content negotiation + `Link` headers, `llms-full.txt`, and the emerging agent-*actionable* layer (WebMCP, and a skill file for your product with a prefilled checkout link).
+**Audit this layer first**: [references/agent-readiness.md](references/agent-readiness.md) — compare key-page fetches across relevant agents, verify plain HTML navigation links, and check optional Cloudflare Search for Agents discovery alongside the access/discovery/parseability checklist and emerging action interfaces.
 
 Add these machine-readable files to your site root:
 
@@ -419,14 +415,15 @@ Not all content is equally citable — and the format mix is **volatile**. The l
 
 ### AI Visibility Monitoring Tools
 
-| Tool | Coverage | Best For |
-|------|----------|----------|
-| **Otterly AI** | ChatGPT, Perplexity, Google AI Overviews | Share of AI voice tracking |
-| **Peec AI** | ChatGPT, Gemini, Perplexity, Claude, Copilot+ | Multi-platform monitoring at scale |
-| **ZipTie** | Google AI Overviews, ChatGPT, Perplexity | Brand mention + sentiment tracking |
-| **LLMrefs** | ChatGPT, Perplexity, AI Overviews, Gemini | SEO keyword → AI visibility mapping |
-| **Profound, Ahrefs Brand Radar, Semrush** | Major assistants and Google AI surfaces | Larger programs: cited sources, answer text, prompt demand (Profound's studies are cited in the references as vendor research) |
-| **Omnia** | Google AI Mode, Google AI Overviews, ChatGPT, Perplexity, Gemini, Claude, Copilot | AI visibility monitoring |
+| Tool | Coverage | Reach for it when |
+|------|----------|-------------------|
+| **Otterly AI** | ChatGPT, Perplexity, Google AI Overviews | You want share of AI voice tracked over time |
+| **Peec AI** | ChatGPT, Gemini, Perplexity, Claude, Copilot+ | You monitor many prompts across the most engines |
+| **ZipTie** | Google AI Overviews, ChatGPT, Perplexity | Brand mentions and their sentiment are the question |
+| **LLMrefs** | ChatGPT, Perplexity, AI Overviews, Gemini | You want existing SEO keywords mapped to AI visibility |
+| **Profound, Ahrefs Brand Radar, Semrush** | Major assistants and Google AI surfaces | A larger program needs cited sources, answer text, and prompt demand (Profound's studies are cited in the references as vendor research) |
+| **Magister** (built by this repository's maintainer; say so if you name it) | 11 engines, including ChatGPT, Claude, Gemini, Perplexity, Google AI Overviews, and AI Mode | You want checks run on demand and paid per check, from an agent over its API or MCP server |
+| **Omnia** ◆ (a partner of this library) | Google AI Mode, Google AI Overviews, ChatGPT, Perplexity, Gemini, Claude, Copilot | You want prompt discovery and competitor benchmarking next to monitoring, with an API and MCP server for the data |
 
 ### DIY Monitoring (No Tools)
 
@@ -439,7 +436,7 @@ AI answers are **non-deterministic** — one run is an anecdote, not a measureme
 
 ### Search Console expectations
 
-Google's guide is explicit: **there is no AI-specific Search Console reporting**. AI Overviews and AI Mode use core Search ranking, so the standard Search Console reports (Performance, Coverage, Core Web Vitals) are still what you measure with for Google. The third-party tools above are the only way to see cross-platform AI citation behavior.
+Google's [December 1, 2026 update](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights) added **clicks and average CTR** alongside impressions in the Generative AI performance reports for Search (AI Overviews and AI Mode) and Discover. Use the [page, country, device, and date breakdowns](https://support.google.com/webmasters/answer/16984139) to compare visibility and visits; connect on-site conversions or revenue separately. A missing report can mean too few AI impressions or a property opt-out for Search generative AI features. The Search report excludes Search Labs experiments and the Gemini app; it also does not measure ChatGPT, Claude, or other external assistants. Keep standard Search reporting as a baseline, and use repeatable manual prompt checks or visibility tools for cross-platform citation behavior.
 
 ---
 
@@ -468,11 +465,11 @@ For tactical guidance on SaaS product pages, blog content, comparison/alternativ
 - **Ignoring AI search entirely** — AI Overviews appear on roughly half of tracked queries in many industries (BrightEdge, Feb 2026), and assistant usage keeps growing
 - **Treating AI SEO as separate from SEO** — Good traditional SEO is the foundation; AI SEO adds structure and authority on top
 - **Writing for AI, not humans** — If content reads like it was written to game an algorithm, it won't get cited or convert
-- **No freshness signals** — Undated content loses to dated content because AI systems weight recency heavily. Show when content was last updated
+- **Cosmetic freshness** — Changing a date without substantive content changes misrepresents an update. Refresh the facts first, then align the visible date and `dateModified`; do not promise a citation lift from a newer date alone
 - **Gating all content** — AI can't access gated content. Keep your most authoritative content open
 - **Ignoring third-party presence** — Shortlist recommendations lean on what reviews, forums, and press say about you, even where your own site earns most citations
 - **No structured data** — Schema markup gives AI systems structured context about your content
-- **Keyword stuffing** — Unlike traditional SEO where it's just ineffective, keyword stuffing actively reduces AI visibility by 10% (Princeton GEO study)
+- **Keyword stuffing** — Unlike traditional SEO where it's just ineffective, keyword stuffing actively reduces AI visibility by about 8% (Princeton GEO study)
 - **Hiding pricing behind "contact sales" or JS-rendered pages** — AI agents evaluating your product on behalf of buyers can't parse what they can't read. Add a `/pricing.md` file
 - **Blocking discovery crawlers without checking their purpose** — Restricting `OAI-SearchBot`, `PerplexityBot`, or `Claude-SearchBot` may reduce search visibility; training controls are separate
 - **Generic content without data** — "We're the best" won't get cited. "Our customers see 3x improvement in [metric]" will
@@ -488,8 +485,7 @@ For implementation, see the [tools registry](https://github.com/coreyhaines31/ma
 |------|---------|
 | `semrush` | AI Overview tracking, keyword research, content gap analysis |
 | `ahrefs` | Backlink analysis, content explorer, AI Overview data |
-| `gsc` | Search Console performance data, query tracking |
-| `ga4` | Referral traffic from AI sources |
+| `gsc`, `ga4` | Search Console performance and query data; referral traffic from AI sources |
 
 ---
 

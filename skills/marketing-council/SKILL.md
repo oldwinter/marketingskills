@@ -2,7 +2,7 @@
 name: marketing-council
 description: "当用户想要多位专家对某个营销决策的独立看法，或想知道某位著名营销人会怎么说时使用：模拟顾问团（Seth Godin、David Ogilvy、April Dunford、Byron Sharp 等），各自基于有据可查的框架，指出分歧并给出建议；执行阶段交给对应 Skill。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 1.1.1
+  version: 1.1.2
 ---
 
 # 营销顾问委员会（中文执行导读）
@@ -35,7 +35,7 @@ Then clarify (ask only for what's missing):
 
 ## The Bench
 
-Twelve advisors, chosen so their lenses collide. Full dossiers live in `references/advisors/` — load only the seated advisors' files.
+Twelve advisors, chosen so their lenses collide. Each advisor's full dossier is the file linked in the table below — load only the seated advisors' files.
 
 | Advisor | Lens | File |
 |---------|------|------|
@@ -75,7 +75,7 @@ For a council session, seat 3–5 advisors:
 
 ## Session Protocol
 
-1. **Load the seated advisors' dossiers** from `references/advisors/`.
+1. **Load the seated advisors' dossiers** (the files linked in the advisor table above).
 2. **Optional live research pass** — see below. Offer it when the question is specific enough that documented positions may not cover it, or the user wants citations.
 3. **Each advisor's take** — 2–4 paragraphs per advisor:
    - Open with the advisor applying their *signature questions* to the user's case

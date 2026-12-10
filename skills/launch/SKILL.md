@@ -2,12 +2,12 @@
 name: launch
 description: "当用户要规划产品或功能发布，或要判断是否已就绪、何时公布、如何获得关注时使用：Product Hunt、beta 与 early access、waitlist、发布 GTM、检查清单、release notes。发布后的持续营销参见 marketing-ideas，offer 设计参见 offers。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.2.3
+  version: 2.3.0
 ---
 
 # 产品发布（中文执行导读）
-先定义发布目标、受众、叙事、资产和成功指标，再按 ORB 与分阶段方法安排预热、发布日、放大和后续节奏，明确渠道、负责人、依赖和应急方案。
-把发布当持续运动而非单日事件；保留日期、平台规则、资产规格和追踪参数原样，下方英文正文与 references 是权威契约。
+先定义目标、受众、叙事、资产和指标，再安排预热、发布日与后续节奏。连续五天的 launch week 要让每天发布都能独立成立，并用日清单核对资产、渠道和负责人。
+把发布当持续运动而非单日事件；日期、平台规则、资产规格和追踪参数保持原样，下方英文正文与 references 是权威契约。
 
 # Launch Strategy
 
@@ -121,7 +121,7 @@ The middle path is **SLC — Simple, Lovable, Complete** (Jason Cohen), the anti
 - **Lovable** — people *want* to use it, not just tolerate it. An MVP asks users to suffer through a stripped-down experience "to give feedback." SLC gives them something they'd choose. If nobody would be sad to lose it, it isn't lovable yet.
 - **Complete** — it's a *whole* experience for that one thing, not a stub with obvious holes. Complete at its chosen scope, not a teaser of a bigger promise.
 
-**The gate:** If it's not yet Simple, Lovable, and Complete, you're in "Just One More Feature" territory only when adding scope is what's missing—otherwise you're in Stealth Mode and should ship. Cut scope until one thing is lovable and complete, then launch that. SLC gives you a real launch now instead of a perfect launch never.
+**The gate:** If it's not yet Simple, Lovable, and Complete, cut scope until one thing is lovable and complete, then launch that. SLC gives you a real launch now instead of a perfect launch never.
 
 **Quick check before running the phases:**
 - [ ] Does it do one clearly-defined thing? (Simple)
@@ -131,6 +131,8 @@ The middle path is **SLC — Simple, Lovable, Complete** (Jason Cohen), the anti
 - [ ] Are you still adding new things to the scope? → Stop. You're in "Just One More Feature." Cut back to SLC.
 
 Pass the gate, then run the phases below.
+
+For a multi-day announcement, load the [launch-week format](references/launch-week.md#launch-week-format). Before each public drop, run the [launch-day checklist](references/launch-week.md#launch-day-checklist), including status, support, recovery, and the approved social-proof queue.
 
 ---
 
@@ -381,7 +383,7 @@ If you can read the product repo, generate the week's changelog, announcement dr
 
 ## Related Skills
 
-- **marketing-ideas**: For additional launch tactics (#22 Product Hunt, #23 Early Access Referrals)
+- **marketing-ideas**: For additional launch tactics (#78 Product Hunt Launch, #79 Early-Access Referrals)
 - **emails**: For launch and onboarding email sequences
 - **cro**: For optimizing launch landing pages
 - **marketing-psychology**: For psychology behind waitlists and exclusivity

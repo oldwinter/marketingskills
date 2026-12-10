@@ -2,7 +2,7 @@
 name: pricing
 description: "当用户要设定价格与套餐，或要决定收多少、是否涨价、如何迁移老客户时使用：tier、value metric、per-seat 与用量计费、freemium 与试用、支付意愿、定价页。应用内升级屏参见 paywalls，服务/课程/高客单 B2B 的 offer 参见 offers。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.2.3
+  version: 2.2.4
 ---
 
 # 定价与包装（中文执行导读）
@@ -215,6 +215,8 @@ A price change is a rollout, not a switch you flip. Sequence it to de-risk:
 4. **Communicate the *why*, months ahead, with a generous offer.** Tell customers why the price is changing (usually: more value shipped) well in advance. Soften it: lock-in-the-old-price-if-you-upgrade-to-annual-now, an extended grace window, or a one-time credit. Advance notice + a generous option converts a resentment moment into a loyalty one.
 
 Expect — and accept — some churn. The customers most likely to leave over a justified increase are usually your least-profitable, highest-support, most price-sensitive accounts.
+
+For existing-customer communication, use the **emails** skill's [price-change sequence](../emails/references/price-change-sequence.md): heads-up, reminder, and effective-date templates with permanent or temporary grandfathering variants. Honor the actual contract and account-level billing dates when choosing the branch.
 
 ---
 

@@ -2,12 +2,12 @@
 name: public-relations
 description: "当用户要争取媒体报道，或要决定如何回应记者、某个故事是否具备新闻价值、如何应对公关危机时使用：pitch、新闻稿、媒体名单、HARO、op-ed、播客访谈准备、newsjacking；此处 PR 指 public relations，不是 pull request。目录提交参见 directory-submissions，发布参见 launch，面向潜客的冷启动外联参见 cold-email。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 1.2.4
+  version: 1.3.2
 ---
 
 # 公共关系与赢得媒体（中文执行导读）
-日常 PR 先判断可报道性、准备 press page/media kit，再按记者 beat 建立名单并写相关且简洁的 pitch；危机响应先定级、组建负责人并在首小时发布经核实的 holding statement。
-涉及法律、监管或安全风险时先让 counsel 介入，不群发、不伪造新闻价值、不抢先承认未核实责任；保留媒体名、记者名、引用、日期和联系方式原样。
+日常 PR 先判断可报道性并准备媒体资料；新闻稿使用中性发布标题、“今日宣布”导语和可用性表述，避免提问式标题、广告口吻和祈使 CTA。被扣留后修改并重提，已分发版本不可变。
+危机响应先定级，法律、监管或安全风险先由 counsel 介入。不群发、不伪造新闻价值；媒体名、记者、引用、日期和联系方式保持原样，下方英文正文与 references 是权威契约。
 
 # Public Relations & Earned Media
 
@@ -62,6 +62,8 @@ Four modes. Most teams over-index on one. Run at least three.
 **For proactive journalist pitching** — see [references/journalist-pitching.md](references/journalist-pitching.md)
 
 **For inbound press-request platforms (HARO, Qwoted, etc.)** — see [references/press-platforms.md](references/press-platforms.md)
+
+**For writing a press release and choosing where to distribute it** (own newsroom, free sites, paid wires, an agent-callable API), and for getting a release past a wire's editorial review, see [references/press-releases.md](references/press-releases.md). A release is a record, not a pitch. It rarely earns coverage by itself.
 
 **For where to pitch (media outlets, podcasts, newsletters)** — see [references/media-outlets.md](references/media-outlets.md). For startup/SaaS/AI directories, use the separate `directory-submissions` skill — different intent, different list.
 
@@ -147,6 +149,9 @@ Combine: recent product milestones + active news cycles + any data you've collec
 
 ### "What's my story angle?" / "How do I get press with no news?"
 Go to [story-angles.md](references/story-angles.md). Fit the situation to one of the three angles (Founding Story / David vs Goliath / Have an Enemy), or turn proprietary data into a data story. Remember: a milestone alone isn't a story — milestone *with narrative* is.
+
+### "Write a press release for our launch"
+Go to [press-releases.md](references/press-releases.md). Check the release is worth it, draft it in the standard structure, post it on the newsroom page, then pick distribution by goal and budget. Pitch journalists separately.
 
 ### "Respond to this HARO query"
 Go to [press-platforms.md](references/press-platforms.md), use the response template, keep it under 200 words.

@@ -2,12 +2,12 @@
 name: analytics
 description: "当用户要搭建或审计分析体系，或要确认某个指标算法是否正确、该埋什么事件、事件如何命名时使用：tracking plan、GA4、GTM、Mixpanel、PostHog、UTM。比率指标必须以同一闭合窗口的分子分母计算，不能用全周期花费除以部分周期结果。广告平台转化参见 conversion-tracking，归因与平台虚高参见 attribution，实验参见 ab-testing。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.2.5
+  version: 2.3.1
 ---
 
 # 营销分析与埋点（中文执行导读）
-先从业务决策反推问题、转化和事件，再制定命名一致的 tracking plan、属性、身份和 QA 方案，最后说明报表、数据质量与维护责任。
-避免为了采集而采集，并遵守隐私与同意要求；保留事件名、参数、代码和工具配置原样，下方英文正文与 references 是权威契约。
+先从业务决策反推问题、转化和事件，再制定命名一致的 tracking plan、属性、身份和 QA 方案。发现必须指向可定位的缺陷；症状只写成待验证假设，逐项对照标准矩阵，不能把“大体可用”算作通过。
+比较来源时同时看转化率与 Revenue per Visitor：固定身份、来源规则和完整随访窗口，零访客为未定义，并与同窗口后台收入对账。保留事件名、参数、代码和公式原样，下方英文正文与 references 是权威契约。
 
 # Analytics Tracking
 
@@ -74,6 +74,21 @@ Before implementing tracking, understand:
   from the goal the brief states — the launch target, audience, revenue, or
   positioning objective — not only from what is operationally easiest.
   Name which stated goal each option serves and what it trades away.
+
+### 8. Findings Are Observed, Causes Are Hypotheses
+- A finding is something you can point at: the link, tag, trigger, setting,
+  or row that breaks a documented standard. Report it with its location and
+  the standard it breaks.
+- The symptom a defect would explain (a dip, a gap between two tools, a
+  count that looks wrong) is a hypothesis until the data shows the
+  mechanism. Write "consistent with" or "would explain," and name what would
+  confirm it: a date range to compare, a tag to fire in debug mode, a report
+  to pull.
+- Something is clean only when it meets every documented standard,
+  including each list of allowed values. A `utm_source` that is well-formed
+  but not on the permitted list fails. Check item by standard as a matrix, with a script
+  when there are more than a handful of items, and move anything that is
+  "fine, with a note" to the findings.
 
 ---
 
@@ -262,6 +277,27 @@ You can't tag links that ChatGPT, Claude, Perplexity, Gemini, or Copilot put in 
 
 ---
 
+## Revenue per Visitor by Source
+
+Show this beside conversion rate when comparing acquisition sources:
+
+**Revenue per visitor (RPV) for a source = revenue linked to that source's visitor cohort ÷ unique visitors in that cohort.** Count visitors who did not buy in the denominator. Choose one visitor identity and source rule (for example, first-touch acquisition source), document them, and keep unknown sources visible. Sessions, clicks, and purchasers are different denominators. With zero visitors, report the rate as undefined.
+
+Use a fixed follow-up window such as revenue collected within 30 days of each visitor's first visit. Compare only acquisition cohorts with complete follow-up; show newer cohorts as pending. Join payments once, subtract refunds within the defined window, exclude tax/pass-through amounts consistently, and use one currency or a documented conversion method. State the policy for later refunds. Do not divide all-time customer revenue by this month's new visitors.
+
+| Source (illustrative, same 30-day window) | Visitors | Buyers | Buyer conversion rate | Net revenue | RPV |
+|---|---:|---:|---:|---:|---:|
+| A | 1,000 | 50 | 5% | $2,500 | $2.50 |
+| B | 1,000 | 20 | 2% | $4,000 | $4.00 |
+
+Source B converts fewer visitors but produces more revenue per visitor. RPV equals buyer conversion rate × revenue per buyer for this matched cohort; repeat purchases belong in revenue per buyer, not an assumed single-order value.
+
+**Decision rule:** when conversion rate and RPV disagree, investigate order value, repeat purchases, refunds, and customer mix before favoring the higher conversion rate. Use RPV with acquisition cost per visitor and contribution margin to test a budget change; a higher RPV alone does not imply higher profit or incremental impact. Show cohort counts and uncertainty, especially when a few large buyers dominate. Hand disputes about which touch deserves credit to **attribution**.
+
+Include source, cohort dates, follow-up window, visitors, buyers, conversion rate, revenue, RPV, and acquisition cost in the view. Reconcile summed cohort revenue to the backend total for those same visitors and window; explain exclusions and identity gaps.
+
+---
+
 ## Debugging and Validation
 
 ### Testing Tools
@@ -354,13 +390,15 @@ You can't tag links that ChatGPT, Claude, Perplexity, Gemini, or Copilot put in 
 
 For implementation, see the [tools registry](https://github.com/coreyhaines31/marketingskills/blob/main/tools/REGISTRY.md). Key analytics tools:
 
-| Tool | Best For | MCP | Guide |
+| Tool | Fits | MCP | Guide |
 |------|----------|:---:|-------|
 | **GA4** | Web analytics, Google ecosystem | ✓ | [ga4.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/ga4.md) |
-| **Mixpanel** | Product analytics, event tracking | - | [mixpanel.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/mixpanel.md) |
-| **Amplitude** | Product analytics, cohort analysis | - | [amplitude.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/amplitude.md) |
-| **PostHog** | Open-source analytics, session replay | - | [posthog.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/posthog.md) |
+| **Mixpanel** | Product analytics, event tracking | ✓ | [mixpanel.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/mixpanel.md) |
+| **Amplitude** | Product analytics, cohort analysis | ✓ | [amplitude.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/amplitude.md) |
+| **PostHog** | Open-source analytics, session replay | ✓ | [posthog.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/posthog.md) |
 | **Segment** | Customer data platform, routing | - | [segment.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/segment.md) |
+
+To see GA4, Search Console, and ad platform numbers in one place, the options include pipelines into sheets and BI tools ([Supermetrics](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/supermetrics.md), [Coupler](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/coupler.md)), a dashboard tool such as Looker Studio, and [Magister](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/magister.md), where an agent reads the connected accounts over MCP. Magister is built by this repository's maintainer; say so if you name it.
 
 ---
 

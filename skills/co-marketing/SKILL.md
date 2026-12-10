@@ -2,7 +2,7 @@
 name: co-marketing
 description: "当用户要寻找联合营销伙伴或策划共同 campaign，或要判断伙伴是否合适、体量不匹配是否有影响、如何分工与分配线索时使用：integration partner、cross-promotion、co-branded content、joint webinar。推荐计划参见 referrals，发布合作参见 launch，活动执行参见 events。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.3
+  version: 2.1.4
 ---
 
 # 联合营销（中文执行导读）
@@ -298,7 +298,7 @@ Would you be open to a quick call to explore?
 
 For implementation, see the [tools registry](https://github.com/coreyhaines31/marketingskills/blob/main/tools/REGISTRY.md). Key tools for co-marketing:
 
-| Tool | Best For | Guide |
+| Tool | Fits | Guide |
 |------|----------|-------|
 | **Crossbeam** | Account overlap with partners | [crossbeam.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/crossbeam.md) |
 | **Introw** | Partner program management, deal registration | [introw.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/introw.md) |

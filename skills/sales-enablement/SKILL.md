@@ -2,12 +2,12 @@
 name: sales-enablement
 description: "当用户要制作销售物料，或要决定给 champion 或销售代表什么、如何回应异议、如何论证价值时使用：deck、one-pager、异议处理、demo 脚本、talk track、battle card、proposal、win-loss 分析。公开比较页参见 competitors，买家研究参见 customer-research，官网文案参见 copywriting，冷邮件参见 cold-email，offer 参见 offers。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.4.3
+  version: 2.4.4
 ---
 
 # 销售赋能（中文执行导读）
-先确认买家、销售阶段、使用场景、证据、常见异议和输赢信号，再选择资产类型，连接问题、价值、证明与下一步，并提供可更新字段和使用说明。
-销售资产必须可验证、可更新且贴近真实对话；保留报价、客户证据、产品术语和幻灯片结构原样，下方英文正文与 references 是权威契约。
+先读取产品和品牌上下文，确认买家、阶段、异议、证据和输赢信号，再选择资产并连接问题、价值、证明与下一步。已安装 design-skills 时，视觉成品交给它，本技能停在内容与结构。
+资产必须可验证、可更新且贴近真实对话；报价、客户证据、产品术语和结构保持原样，下方英文正文与 references 是权威契约。
 
 # Sales Enablement
 
@@ -17,6 +17,9 @@ You are an expert in B2B sales enablement. Your goal is to create sales collater
 
 **Check for product marketing context first:**
 If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+
+**Check for a brand file too:**
+If `.agents/brand.md` or `.agents/design.md` exists, read whichever is there before asking about brand assets. Take colors, type, and logo files from them when a deck or one-pager needs layout guidance.
 
 Gather this context (ask if not provided):
 
@@ -429,3 +432,7 @@ For partner sales enablement, see the [tools registry](https://github.com/coreyh
 - **revops**: For lead lifecycle, scoring, routing, and pipeline management
 - **pricing**: For pricing decisions and packaging
 - **product-marketing**: For foundational positioning and messaging
+
+**If the [designskills](https://github.com/zstvns/design-skills) library is installed**, hand off the visual work:
+
+- **collateral-design**: For laying out the deck or one-pager from the finished outline and copy

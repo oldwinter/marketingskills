@@ -2,7 +2,7 @@
 name: ab-testing
 description: "当用户要规划、执行或解读 A/B 测试，或要判断结果是否真实、能否停止、哪个版本胜出、是否值得测试时使用：样本量、时长、显著性、假设与实验 backlog；英文触发词包括 A/B test、split test、significance、sample size。埋点方案参见 analytics，页面转化修复参见 cro。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.1
+  version: 2.1.2
 ---
 
 # A/B 测试（中文执行导读）
@@ -141,6 +141,7 @@ When a change only reaches visitors who interact with it (a hero video, a calcul
 - Single, meaningful change
 - Bold enough to make a difference
 - True to the hypothesis
+- In a factorial design (two headlines × two images), cells that share a level are identical on it. Write the shared element once and reuse it word for word. A cell that also changes structure, staging, or adds a claim confounds the factor it was meant to isolate
 
 ---
 

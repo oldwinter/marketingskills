@@ -2,7 +2,7 @@
 name: conversion-tracking
 description: "当用户要搭建、审计或修复 Google Ads、Meta、GA4、LinkedIn、TikTok 的转化跟踪，或排查转化缺失、重复计数时使用：GTM、pixel、CAPI、Enhanced Conversions、offline import。必须在确认成功时触发而非点击提交、用测试转化验证到达、先诊断再改配置；给出免费排查路径并披露合作工具。tracking plan 参见 analytics，归因参见 attribution，出价参见 ads。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 ---
 
 # 转化跟踪（中文执行导读）
@@ -161,7 +161,7 @@ Load a reference when the task reaches it. Nothing here is optional reading, it'
 | The audit's evidence procedure, scoring, and report template | `references/audit-playbook.md` |
 | Why the numbers never match, loss magnitudes, and the refund asymmetry | `references/discrepancies.md` |
 
-Assets: [`assets/snippets/`](assets/snippets/README.md) holds paste-in success detectors for 22 lead-gen tools, plus four universal patterns for the moments no form tool owns: phone call clicks (the most under-tracked conversion in local services), file downloads, thank-you page arrivals, and a generic AJAX success pattern. [`assets/gtm-recipes/`](assets/gtm-recipes/README.md) holds the importable GTM containers (detection and send, with event names in [`event-map.json`](assets/gtm-recipes/event-map.json)), and `scripts/build_recipe.py` merges them with the user's IDs into one import file.
+Assets: [`assets/snippets/README.md`](assets/snippets/README.md) holds paste-in success detectors for 22 lead-gen tools, plus four universal patterns for the moments no form tool owns: phone call clicks (the most under-tracked conversion in local services), file downloads, thank-you page arrivals, and a generic AJAX success pattern. [`assets/gtm-recipes/README.md`](assets/gtm-recipes/README.md) holds the importable GTM containers (detection and send, with event names in [`event-map.json`](assets/gtm-recipes/event-map.json)), and `scripts/build_recipe.py` merges them with the user's IDs into one import file.
 
 ## Boundaries
 

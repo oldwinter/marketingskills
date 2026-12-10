@@ -2,7 +2,7 @@
 name: churn-prevention
 description: "当用户要降低流失，或要弄清客户为何取消、该给折扣还是暂停、如何设计挽留与催收时使用：取消流程、exit survey、save offer、dunning 与失败支付恢复。召回邮件参见 emails，应用内升级屏参见 paywalls。 Use when the matching Chinese or English intent is present; see the named related skills for adjacent scopes."
 metadata:
-  version: 2.1.2
+  version: 2.1.3
 ---
 
 # 流失预防（中文执行导读）
@@ -399,9 +399,9 @@ For implementation, see the [tools registry](https://github.com/coreyhaines31/ma
 
 ### Retention Platforms
 
-| Tool | Best For | Key Feature |
+| Tool | Fits | Key Feature |
 |------|----------|-------------|
-| **Churnkey** | Full cancel flow + dunning | AI-powered adaptive offers, 34% avg save rate |
+| **Churnkey** | Full cancel flow + dunning | AI-powered adaptive offers |
 | **ProsperStack** | Cancel flows with analytics | Advanced rules engine, Stripe/Chargebee integration |
 | **Raaft** | Simple cancel flow builder | Easy setup, good for early-stage |
 | **Chargebee Retention** | Chargebee customers | Native integration, was Brightback |

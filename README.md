@@ -1,4 +1,4 @@
-> **中文 fork 提示：** 本仓库是 [`coreyhaines31/marketingskills`](https://github.com/coreyhaines31/marketingskills) 的非官方中文 fork，当前同步上游 commit 为 `8a3bde8083bd121971f61cba4bdbe5fd8c0eee7d`。
+> **中文 fork 提示：** 本仓库是 [`coreyhaines31/marketingskills`](https://github.com/coreyhaines31/marketingskills) 的非官方中文 fork，当前同步上游 commit 为 `e3c5fbbd53ff1d45fd9e868025a78f23064383e3`。
 
 # Marketing Skills 中文版
 
@@ -49,6 +49,8 @@ cp -r marketingskills/skills/* .agents/skills/
 
 # Marketing Skills for AI Agents
 
+[![Marketing Skills](https://marketing-skills.com/badge/badge.svg)](https://marketing-skills.com/?utm_source=github&utm_medium=readme&utm_campaign=readme-badges&utm_content=marketingskills_badge) [![Subscribe to Swipe Files](https://marketing-skills.com/badge/subscribe.svg)](https://swipefiles.com/?utm_source=github&utm_medium=readme&utm_campaign=readme-badges&utm_content=marketingskills_subscribe)
+
 A collection of AI agent skills focused on marketing tasks. Built for technical marketers and founders who want AI coding agents to help with conversion optimization, copywriting, SEO, analytics, and growth engineering. Works with Claude Code, OpenAI Codex, Cursor, Windsurf, and any agent that supports the [Agent Skills spec](https://agentskills.io).
 
 Built by [Corey Haines](https://corey.co?ref=marketingskills). Need hands-on help? Check out [Conversion Factory](https://conversionfactory.co?ref=marketingskills) — Corey's agency for conversion optimization, landing pages, and growth strategy. Want to learn more about marketing? Subscribe to [Swipe Files](https://swipefiles.com?ref=marketingskills). Want to get dangerously good at using AI for marketing? Check out [AI Marketing Training](https://conversionfactory.co/offers/ai-marketing-training?ref=marketingskills). Want an autonomous AI agent that uses these skills to be your CMO? Try [Magister](https://magistermarketing.com?ref=marketingskills).
@@ -70,11 +72,15 @@ The library is free and MIT-licensed. [Verified Partners](tools/REGISTRY.md#veri
 
 > ◆ **[Ploy](https://ploy.ai)** — *AI website & growth platform.* AI marketing platform built around a hosted website builder — an in-app agent that builds and publishes pages, PloyDB for pages at scale, routing to add pages to an existing site, built-in analytics and visitor identification, and a CLI for coding agents. → [Integration guide](tools/integrations/ploy.md)
 
-> ◆ **[AIsa](https://aisa.one)** — *SEO, search & social data.* One AIsa key, pay as you go, instead of a subscription to every data platform. Agents get SEO, search, social, and market data from Similarweb, Semrush, Ahrefs, DataForSEO, Tavily, Reddit, X, and more through REST or MCP, and pay only for the calls they make. → [Integration guide](tools/integrations/aisa.md)
+> ◆ **[AISA](https://aisa.one)** — *SEO, search & social data.* One AISA key, pay as you go, instead of a subscription to every data platform. Agents get SEO, search, social, and market data from Similarweb, Semrush, Ahrefs, DataForSEO, Tavily, Reddit, X, and more through REST or MCP, and pay only for the calls they make. → [Integration guide](tools/integrations/aisa.md)
 
 > ◆ **[Omnia](https://www.useomnia.com)** — *AI search visibility (AEO).* Omnia tracks how AI engines answer your customers' questions every day: visibility, citations, Share of Voice and sentiment for your brand and competitors. Connect the Omnia MCP to Claude and these skills run on real AI answers data instead of guesses. Or let your Omnia Agent turn it into prioritized work that you review and approve. → [Integration guide](tools/integrations/omnia.md)
 
 > ◆ **[Livestorm](https://livestorm.co)** — *Webinars & virtual events.* Browser-based platform for webinars, virtual events, and online meetings, with registration pages, live engagement, recordings, and analytics. A REST API, webhooks, and an official MCP server let agents create events, manage registrants, and pull attendance data. → [Integration guide](tools/integrations/livestorm.md)
+
+> ◆ **[Manifold MCP](https://manifoldmcp.com)** — *SEO tools.* One MCP server sign-in gives Claude, ChatGPT, or Cursor live data from Google search, AI answers, Search Console, Analytics, Google Maps, Reddit, TikTok, Instagram, YouTube, Facebook, LinkedIn, ad libraries, app stores, Amazon, Google Shopping, and company/people enrichment — without an account at each platform. Free plan includes 250 credits/month. → [Integration guide](tools/integrations/manifold-mcp.md)
+
+> ◆ **[AXL](https://axl.tech)** — *AI-native sales & marketing OS.* Comes with a hosted MCP server. Agents can build and operate connected websites, CRM, booking, payments, email campaigns, AI chatbots, messaging, courses, live and automated webinars, video hosting and automations from one customer history. → [Integration guide](tools/integrations/axl.md)
 <!-- PARTNERS:END -->
 
 <!-- The Partners block above is generated from partners.json — run `node scripts/sync-partners.mjs` after editing it. -->
@@ -152,7 +158,7 @@ See each skill's **Related Skills** section for the full dependency map.
 | [influencer-marketing](skills/influencer-marketing/) | 当用户要做创作者、influencer 或品牌大使合作，或要判断哪些创作者合适、付多少、买哪些权利、赞助是否有效时使用：筛选、合同、brief、UGC、newsletter 与播客赞助、FTC 披露。联盟分成参见... |
 | [launch](skills/launch/) | 当用户要规划产品或功能发布，或要判断是否已就绪、何时公布、如何获得关注时使用：Product Hunt、beta 与 early access、waitlist、发布 GTM、检查清单、release notes。发布后的持续营销参见... |
 | [lead-magnets](skills/lead-magnets/) | 当用户要规划或改进 lead magnet，或要决定用什么换取邮箱、索取多少信息（gating、表单字段）时使用：checklist、模板、ebook、gated guide、content upgrade。互动工具参见... |
-| [link-building](skills/link-building/) | 当用户要获取能提升排名与 AI 引用的外链和提及，或要弄清如何让对方链接、某种手法是否安全时使用：link gap、未链接提及、失效链接、guest post、best-of outreach。绝不购买可传递权重的链接：付费或互换位置一律... |
+| [link-building](skills/link-building/) | 当用户要获取能提升排名与 AI 引用的外链和提及，或要弄清如何让对方链接、某种手法是否安全、可以去哪里购买位置时使用：link gap、未链接提及、失效链接、guest post、link marketplace。付费链接先说明... |
 | [marketing-council](skills/marketing-council/) | 当用户想要多位专家对某个营销决策的独立看法，或想知道某位著名营销人会怎么说时使用：模拟顾问团（Seth Godin、David Ogilvy、April Dunford、Byron Sharp... |
 | [marketing-ideas](skills/marketing-ideas/) | 当用户要为软件产品找营销点子或增长战术，或要在时间与预算有限、常规渠道已用尽时决定下一步试什么时使用：来自 139 条点子的库。具体渠道参见对应 Skill（ads、social、emails 等），完整计划参见... |
 | [marketing-loops](skills/marketing-loops/) | 当用户要让 AI Agent 按节奏或触发条件运行可重复的营销任务，或要定义每周/每日自动检查该做什么、记住什么、何时停止时使用：SEO 与广告巡检、流失监控、外联分诊。一次性点子参见 marketing-ideas，测试循环参见... |
@@ -427,6 +433,10 @@ You can also invoke skills directly:
 - `revops` - Lead lifecycle, scoring, routing, pipeline management
 - `sales-enablement` - Sales decks, one-pagers, objection docs, demo scripts
 
+## Related Libraries
+
+- [design-skills](https://github.com/zstvns/design-skills) by Zach Stevens: brand, logo, web, collateral, and motion design skills. It reads `.agents/product-marketing.md` for audience, voice, and competitors, and writes `.agents/brand.md` and `.agents/design.md`, which `image`, `ad-creative`, `video`, `social`, and `sales-enablement` read for colors, type, and logo files.
+
 ## Contributing
 
 Found a way to improve a skill? Have a new skill to suggest? PRs and issues welcome!
@@ -436,6 +446,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on adding or improving ski
 ## License
 
 [MIT](LICENSE) - Use these however you want.
+
+[![Marketing Skills. Built by Corey Haines.](https://marketing-skills.com/badge/footer.svg)](https://marketing-skills.com/?utm_source=github&utm_medium=readme&utm_campaign=readme-badges&utm_content=marketingskills_footer)
 
 <br />
 <br />
